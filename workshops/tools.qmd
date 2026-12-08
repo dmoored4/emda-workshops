@@ -8,7 +8,6 @@ engine: julia
 execute:
   echo: true
   warning: false
-  eval: false
 ---
 
 ## Tools
@@ -19,10 +18,10 @@ execute:
 #| label: loading-packages
 
 using CSV, DataFrames
-using Distribtuions, Random, LinearAlgebra, StatsBase
+using Distributions, Random, LinearAlgebra, StatsBase
 
 using JuMP, HiGHS
-using CairoMakie, AlgebarOfGraphics
+using CairoMakie, AlgebraOfGraphics
 
 ```
 
