@@ -1,0 +1,8 @@
+# Accessibility-check profile. Merged on top of _quarto.yml only when requested:
+#   quarto preview --profile a11y
+# Each page then shows an axe-core report at the bottom. Never used for publishing.
+format:
+  html:
+    axe:
+      output: document
+      standard: wcag21aa
