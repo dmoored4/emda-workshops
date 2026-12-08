@@ -1,0 +1,7 @@
+/* Captions: Quarto's default gray (#6d7a86) is 4.39:1 on white; WCAG AA needs 4.5:1.
+   Rutgers Mid Gray #666666 is 5.74:1. See _accessibility.md, problem log #1. */
+.quarto-float-caption,
+figcaption,
+caption {
+  color: #666666;
+}

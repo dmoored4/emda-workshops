@@ -1,0 +1,47 @@
+# Rutgers branding for the site (applied via `theme: [cosmo, brand]` in _quarto.yml).
+# Colors: Rutgers Visual Identity System User Guide (Oct 2025, rev. Jan 2026), p. 22.
+# All text colors below pass WCAG AA on white (see _accessibility.md).
+meta:
+  name:
+    full: Rutgers, The State University of New Jersey
+    short: Rutgers
+
+color:
+  palette:
+    rutgers-red: "#CC0033"   # 5.81:1 on white
+    dark-gray: "#222222"     # 15.9:1 on white
+    mid-gray: "#666666"      # 5.74:1 on white
+    light-gray: "#EFEFEF"    # backgrounds only, not text
+  foreground: dark-gray
+  background: "#FFFFFF"
+  primary: rutgers-red
+  secondary: mid-gray
+  light: light-gray
+  dark: dark-gray
+
+# FF Meta Pro is required only for the Rutgers signature. Fira Sans is a free
+# offshoot of Meta by the same designer; Fira Mono has no code ligatures.
+typography:
+  fonts:
+    - family: Fira Sans
+      source: google
+      weight: [400, 600]
+      style: [normal, italic]
+    - family: Fira Mono
+      source: google
+      weight: [400]
+  base: Fira Sans
+  headings:
+    family: Fira Sans
+    weight: 600
+  monospace: Fira Mono
+  link:
+    color: rutgers-red
+
+# Official signature; must not be altered, at least 36 px tall, 25% clear space.
+logo:
+  images:
+    rutgers:
+      path: assets/R_sunj.svg
+      alt: "Rutgers, The State University of New Jersey"
+  medium: rutgers
