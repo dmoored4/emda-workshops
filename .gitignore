@@ -17,11 +17,9 @@ overview.docx
 /_site/
 # Intermediate notebooks Quarto creates while rendering
 **/*.quarto_ipynb
-# Frozen code results. Ignored = the GitHub Action must run Julia itself.
-# Delete this line to commit them so the Action can publish without Julia.
-/_freeze/
+# Note: _freeze/ (frozen code results) is committed on purpose, so the
+# GitHub Action can publish without installing Julia.
 
 # --- Julia ---
-# Exact package versions. Ignored = students resolve the newest versions.
-# Delete this line to commit it so students reproduce your versions via Pkg.instantiate().
+# Exact package versions; students don't work from this repo.
 Manifest.toml
