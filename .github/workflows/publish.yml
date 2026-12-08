@@ -1,0 +1,51 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # also allows a manual run from the Actions tab
+
+jobs:
+  # Render the site and push it to the gh-pages branch.
+  # CI has no Julia: it uses the frozen results in _freeze/, so render locally and commit _freeze/.
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # lets the job push to gh-pages
+    steps:
+      - uses: actions/checkout@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18   # keep in step with your local Quarto
+      - name: Render and publish to gh-pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Check every rendered page with pa11y-ci (axe-core, WCAG 2.1 AA; settings in .pa11yci.json).
+  # Independent of `publish`: a failure marks the commit but does not block publishing.
+  # To block publishing on failures, add `needs: accessibility` to the publish job.
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18
+      - name: Render site
+        run: quarto render
+      - name: Check every page with pa11y-ci
+        run: |
+          python3 -m http.server 8080 --directory _site &
+          sleep 2
+          python3 - <<'EOF'
+          import json, pathlib
+          cfg = json.load(open(".pa11yci.json"))
+          site = pathlib.Path("_site")
+          cfg["urls"] = [f"http://localhost:8080/{p.relative_to(site).as_posix()}"
+                         for p in sorted(site.rglob("*.html")) if "site_libs" not in p.parts]
+          json.dump(cfg, open("/tmp/pa11yci.json", "w"), indent=1)
+          EOF
+          npx --yes pa11y-ci --config /tmp/pa11yci.json
