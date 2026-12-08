@@ -1,0 +1,68 @@
+---
+title: "TODO: Workshop title"
+subtitle: "TODO: Module and session"
+author: "Daniel Moore"
+date: 2027-01-01   # TODO: session date (sorts the listing on the home page)
+description: "TODO: one sentence; shown in the home page listing"
+engine: julia
+execute:
+  echo: true
+  warning: false
+  eval: false
+---
+
+## Tools
+
+
+
+```{julia}
+#| label: loading-packages
+
+using CSV, DataFrames
+using Distribtuions, Random, LinearAlgebra, StatsBase
+
+using JuMP, HiGHS
+using CairoMakie, AlgebarOfGraphics
+
+```
+
+
+<!--
+To start a new page: copy this file to a name WITHOUT the leading underscore,
+e.g. workshops/01-ra-guided.qmd. Files starting with "_" are never rendered.
+Accessibility rules and fixes: see _accessibility.md in the project root.
+Headings: the title above is the only level-1 heading; body starts at ##, never skip a level.
+-->
+
+## Learning objectives
+
+- TODO
+
+## TODO: first section
+
+Inline math: $x_t$. Display math:
+
+$$
+\text{TODO}
+$$
+
+```{julia}
+#| label: fig-todo
+#| fig-cap: "TODO: caption shown under the figure"
+#| fig-alt: "TODO: under 120 characters; what the figure shows. Do not start with 'image of'."
+
+# plotting code here
+```
+
+TODO: state the takeaway of @fig-todo in a sentence. Screen reader users rely on this.
+
+```{julia}
+#| label: tbl-todo
+#| tbl-cap: "TODO: what the table is for"
+
+# code whose last line returns a table (e.g., a DataFrame)
+```
+
+## Summary
+
+- TODO

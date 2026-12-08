@@ -1,0 +1,33 @@
+project:
+  type: website
+
+website:
+  title: "Energy Market and Data Analytics"   # TODO: confirm official course title/number
+  sidebar:
+    style: floating
+    search: true
+    contents:
+      - text: Overview
+        href: index.qmd
+      - section: Workshops
+        contents: []   # add one entry per page, e.g.:
+          # - text: "#1 Resource adequacy (guided)"
+          #   href: workshops/01-ra-guided.qmd
+  page-footer:
+    center: "Rutgers, The State University of New Jersey"
+
+# Light-only brand. Without this, Quarto 1.10 also builds a dark theme whose
+# code colors leak onto the light page (fails contrast; see _accessibility.md).
+brand:
+  light: _brand.yml
+
+execute:
+  freeze: auto   # re-run code only when a page's source changes; commit the _freeze/ folder
+
+format:
+  html:
+    theme: [cosmo, brand]   # Rutgers colors, fonts, logo from _brand.yml
+    css: styles.css   # accessibility fixes (see _accessibility.md)
+    toc: true
+    number-sections: true
+    toc-depth: 3
