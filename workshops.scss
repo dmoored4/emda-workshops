@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+// Workshop site only. Layered on top of emda.scss, which is an unmodified copy of the
+// course site's styles.scss (github.com/ropes-lab/emda). Make every change here, never in
+// emda.scss, so that file can simply be replaced when the course site's styles change.
+$code-block-bg: #ffffff;
+
+/*-- scss:rules --*/
+
+// ---- Accessibility fixes (see _accessibility.md) ----
+// Each one is a small visible difference from the course site, needed for WCAG 2.1 AA.
+
+// #16 Footer text: the course site's #959396 is 3.04:1 on white. Body gray: 6.86:1.
+// The source link is green and underlined, like links in the text.
+.nav-footer .nav-footer-left { color: #5c5962; }
+.nav-footer .source-link { color: #0f6e56; text-decoration: underline; }
+
+// #14 Links in text are underlined, so color is not the only cue
+// (link green vs. body gray is 1.1:1; axe link-in-text-block).
+main a:not(.nav-link):not(.anchorjs-link) { text-decoration: underline; }
+
+// #17 Current page in the sidebar: a solid fill, not a gradient. axe can't measure
+// contrast over a gradient. Same color as the gradient's start; green on it is 5.3:1.
+.sidebar.sidebar-navigation .sidebar-link.active {
+  background-image: none;
+  background-color: #ebedf5;
+}
+
+// #1 Captions: Quarto's default gray is 4.39:1 on white. Rutgers Mid Gray: 5.74:1.
+.quarto-float-caption, figcaption, caption { color: #666666; }
+
+// #18 Section numbers: Quarto lightens the body gray for them (#9d9aa1, about 2.8:1).
+.header-section-number { color: #5c5962; }
+
+// #13 Title-block labels (Author, Published): Quarto draws them at 80% opacity,
+// which fades the body gray below 4.5:1. Full opacity: 6.86:1.
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading { opacity: 1; }
+
+// ---- Workshop pages ----
+// "On this page" back to Quarto's size; the course site's h2 rule would make it 1.5rem.
+#quarto-content nav[role="doc-toc"] > h2 { font-size: 0.875rem; margin-top: 0.3rem; }
+
+// Code blocks: white with a thin gray border (the course site has no code).
+div.sourceCode { border: 1px solid #5c5962; border-radius: 4px; }

@@ -1,36 +1,308 @@
 /*-- scss:defaults --*/
-// Match the course site, ropes-lab.github.io/emda (Jekyll, just-the-docs v0.12, "emda" scheme).
-// Colors are in _brand.yml. Accessibility notes: _accessibility.md.
+
+// Colors and fonts matched to the original Just the Docs / Just the Class site.
+$emda-green: #0f6e56;
+$grey-dk-000: #959396;
+$grey-dk-100: #5c5962;
+$grey-dk-300: #27262b;
+$grey-lt-000: #f5f6fa;
+$grey-lt-100: #eeebee;
+$border-color: $grey-lt-100;
+
 $font-family-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji";
-$font-family-monospace: "SFMono-Regular", Menlo, Consolas, monospace;
+$font-size-root: 16px;
+$body-color: $grey-dk-100;
+$headings-color: $grey-dk-300;
 $headings-font-weight: 500;
-$headings-color: #27262b;
-$code-block-bg: #ffffff;
+$link-color: $emda-green;
+$link-decoration: none;
+$primary: $emda-green;
+
+$navbar-bg: #fff;
+$navbar-fg: $grey-dk-100;
+$navbar-hl: $emda-green;
+$sidebar-bg: $grey-lt-000;
+$sidebar-fg: $emda-green;
+$sidebar-hl: $emda-green;
+$footer-bg: #fff;
+$footer-fg: $grey-dk-000;
+
+$label-blue: #2869e6;
+$label-green: #026e57;
+$label-red: #dd2e2e;
+$label-purple: #5e41d0;
+$label-yellow: #f7d12e;
+$label-grey: #959396;
 
 /*-- scss:rules --*/
-// Light page title, like his h1.
-h1, .quarto-title .title { font-weight: 300; }
 
-// Section headings at his weight (Quarto sets h2 to 600), with no rule underneath.
-main h2, main h3, main h4, main h5, main h6 { font-weight: 500; }
-h2 { border-bottom: none; }
+body {
+  line-height: 1.4;
+}
 
-// Code blocks: white with a thin gray border.
-div.sourceCode { border: 1px solid #5c5962; border-radius: 4px; }
+li {
+  line-height: 1.6;
+}
 
-// Sidebar: light gray with a thin right border; site title as text, like his.
-#quarto-sidebar { background-color: #f5f6fa; border-right: 1px solid #eeebee; }
-#quarto-sidebar .sidebar-title { font-size: 1.5rem; font-weight: 400; color: #27262b; }
-#quarto-sidebar .sidebar-header { border-bottom: 1px solid #eeebee; padding-bottom: 0.75rem; }
+// Page title, like the large thin heading of Just the Docs
+#title-block-header h1.title {
+  font-size: 2.25rem;
+  font-weight: 300;
+  margin-top: 0.5rem;
+}
 
-// Sidebar links green like his navigation, the current page in bold. 5.74:1 on the sidebar gray.
-#quarto-sidebar .sidebar-link { color: #0f6e56; }
-#quarto-sidebar .sidebar-link.active { font-weight: 600; }
+h2,
+#quarto-content h2 {
+  font-size: 1.5rem;
+  margin-top: 1.75rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
 
-// Links in text keep a visible underline. His underline color (#eeebee, 1.18:1) is nearly
-// invisible, which leaves color as the only cue (_accessibility.md, problem #14).
-main a:not(.nav-link):not(.anchorjs-link) { text-decoration-color: currentColor; }
+strong {
+  color: $grey-dk-300;
+}
 
-// Title-block labels (Author, Published): Quarto draws them at 80% opacity, which fades the
-// body gray below 4.5:1 (_accessibility.md, problem #13). Full opacity gives 6.86:1.
-#title-block-header.quarto-title-block.default .quarto-title-meta-heading { opacity: 1; }
+h3 {
+  font-size: 1.125rem;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+// ---- Top bar (search + auxiliary links) ----
+.navbar {
+  border-bottom: 1px solid $border-color;
+  box-shadow: none;
+
+  .nav-link {
+    color: $emda-green !important;
+    font-size: 0.75rem;
+  }
+
+  .navbar-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: $grey-dk-300;
+  }
+}
+
+// ---- Sidebar ----
+.sidebar.sidebar-navigation {
+  border-right: 1px solid $border-color;
+
+  .sidebar-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: $grey-dk-300;
+  }
+
+  .sidebar-item .sidebar-link {
+    font-size: 0.875rem;
+    line-height: 24px;
+    padding: 4px 1rem;
+    margin: 0 -1rem;
+  }
+
+  .sidebar-link.active {
+    font-weight: 600;
+    background-image: linear-gradient(-90deg, #ebedf5 0%, rgba(235, 237, 245, 0.8) 80%, rgba(235, 237, 245, 0) 100%);
+  }
+}
+
+// ---- Labels: [Lecture]{.label .label-blue} ----
+.label {
+  display: inline-block;
+  padding: 0.16em 0.56em;
+  margin-right: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #fff;
+  text-transform: uppercase;
+  vertical-align: middle;
+  background-color: $label-blue;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.label-blue { background-color: $label-blue; }
+.label-green { background-color: $label-green; }
+.label-red { background-color: $label-red; }
+.label-purple { background-color: $label-purple; }
+.label-yellow { background-color: $label-yellow; color: $grey-dk-300; }
+.label-grey { background-color: $label-grey; }
+
+// ---- Cards ----
+%card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 4px 14px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  margin: 1rem 0;
+  padding: 0 1rem;
+}
+
+// ---- Schedule modules: ::: module ... ::: ----
+#quarto-content h2:has(+ .module) {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: none;
+}
+
+.module {
+  @extend %card;
+
+  > dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    margin: 0.5rem -1rem;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1fr 7fr;
+    }
+
+    > dt,
+    > dd {
+      margin: 0;
+      padding: 0.5rem 1rem;
+    }
+
+    > dt {
+      font-weight: normal;
+      text-align: right;
+      border-top: 1px solid $border-color;
+
+      &::after {
+        content: ":";
+      }
+
+      + dd {
+        border-top: 1px solid $border-color;
+      }
+
+      &:first-child,
+      &:first-child + dd {
+        border-top: none;
+      }
+    }
+
+    > dd {
+      > p {
+        margin-bottom: 0;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 1.25rem;
+      }
+
+      li::marker {
+        color: $grey-dk-000;
+      }
+    }
+  }
+}
+
+// ---- Staff cards (team.yml) ----
+.staffer {
+  display: flex;
+  margin: 1rem 0;
+
+  .staffer-image {
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+    object-fit: cover;
+    margin-right: 1rem;
+  }
+
+  .staffer-name {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+  }
+
+  p,
+  .staffer-meta {
+    margin: 0 0 0.25rem;
+  }
+
+  .staffer-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .staffer-pronouns {
+    display: inline-block;
+    padding: 0.16em 0.56em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $grey-dk-300;
+    background-color: $grey-lt-000;
+    border-radius: 4px;
+  }
+}
+
+// ---- Landing page icons ----
+.course-icons {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 1rem auto 2rem;
+}
+
+// ---- Footer with lab logo ----
+.nav-footer {
+  border-top: 1px solid $border-color;
+
+  .nav-footer-left {
+    flex: 1 1 auto;
+    font-size: 0.75rem;
+
+    p {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0;
+    }
+  }
+
+  .nav-footer-center,
+  .nav-footer-right {
+    display: none;
+  }
+
+  .lab-logo {
+    height: 28px;
+    width: auto;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  a:hover .lab-logo {
+    opacity: 1;
+  }
+}
+
+code {
+  font-size: 14px;
+}
+
+iframe {
+  max-width: 100%;
+}
