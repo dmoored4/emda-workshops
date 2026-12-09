@@ -1,0 +1,17 @@
+# Link-check settings for .github/workflows/checks.yml (job `links`). Docs: https://lychee.cli.rs
+# To run the same check locally (brew install lychee), after `quarto render`:
+#   lychee --config lychee.toml -- '_site/**/*.html'
+
+# A few parallel requests and some retries, so a slow site doesn't fail the check.
+max_concurrency = 16
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+
+# 429 "Too Many Requests" means the site is up but limiting automated checks.
+accept = ["200..=299", "429"]
+
+no_progress = true
+
+# Links that fail only for automated checkers go here, one regex each, with a comment saying why:
+# exclude = ['^https://example\.com/']
