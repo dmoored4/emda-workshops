@@ -2,7 +2,14 @@
 # Each page is rendered twice: the HTML page (the accessible version for reading) and a
 # Jupyter notebook that students download and run.
 format:
-  html: default
+  html:
+    # Numbered sections and a table of contents in the right margin. The course site has no
+    # margin column; workshop pages are long, so they get one back for the contents.
+    number-sections: true
+    toc: true
+    toc-depth: 3
+    grid:
+      margin-width: 250px
   ipynb: default
 
 # Download links for the notebook and the .qmd source, added at the top of each page by
