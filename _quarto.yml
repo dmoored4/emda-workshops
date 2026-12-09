@@ -5,46 +5,52 @@ project:
     - "workshops/*.qmd"
     - "!workshops/_*.qmd"
 
+# Layout, navbar, footer and theme follow the course site's _quarto.yml (github.com/ropes-lab/emda),
+# so the two sites look like one. Keep them in step when the course site changes.
 website:
-  title: "EMDA (16:540:559)"   # same as the course site, ropes-lab.github.io/emda; shown at the top of the sidebar
+  title: "EMDA (16:540:559)"   # same as the course site
+  # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
+  favicon: assets/favicon.ico
+  search:
+    location: navbar
+    type: textbox
+
+  # Top bar: search box plus the same auxiliary links as the course site.
+  navbar:
+    background: light
+    right:
+      - text: ROPES Lab
+        href: https://sites.rutgers.edu/ropes-lab/
+      - text: ROPES Lab on GitHub
+        href: https://github.com/ropes-lab
+
+  # Left sidebar: the course site's pages (same names, order and URLs as its sidebar),
+  # then this site's workshops. The course site's pages open in the same tab.
   sidebar:
-    style: docked   # full-height sidebar, like the course site
-    search: true
+    style: docked
     contents:
-      # Links back to the course site, same names and order as its navigation.
-      - section: "Course website"
-        contents:
-          - text: Course Info
-            href: https://ropes-lab.github.io/emda/
-          - text: Course Policies
-            href: https://ropes-lab.github.io/emda/policies/
-          - text: Schedule
-            href: https://ropes-lab.github.io/emda/schedule/
-          - text: Course Team
-            href: https://ropes-lab.github.io/emda/team/
-      - text: Overview
-        href: index.qmd
+      - text: Course Info
+        href: https://ropes-lab.github.io/emda/
+      - text: Course Policies
+        href: https://ropes-lab.github.io/emda/policies.html
+      - text: Schedule
+        href: https://ropes-lab.github.io/emda/schedule.html
+      - text: Course Team
+        href: https://ropes-lab.github.io/emda/team.html
       - section: Workshops
+        href: index.qmd
         contents:   # one entry per page; without `text:`, the page title is used
           - href: workshops/tools.qmd
           # - text: "#1 Resource adequacy (guided)"
           #   href: workshops/01-ra-guided.qmd
-  # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
-  favicon: assets/favicon.ico
-  # Raw HTML, not Markdown: a lone Markdown image becomes a captioned figure with no alt text.
-  # The leading "/" lets Quarto rewrite the path for pages in subfolders (e.g. ../assets/).
-  page-footer:
-    center: '<img src="/assets/ropes_logo.svg" alt="ROPES Lab" height="32">'
-    # Visible link text; the icon is decorative and hidden from screen readers.
-    # (Quarto drops `icon:` when an item also has `text:`, so the icon goes in the text as HTML.)
-    right:
-      - text: '<i class="bi bi-github" aria-hidden="true"></i> Source on GitHub'
-        href: https://github.com/dmoored4/emda-workshops
 
-# Light-only brand. Without this, Quarto 1.10 also builds a dark theme whose
-# code colors leak onto the light page (fails contrast; see _accessibility.md).
-brand:
-  light: _brand.yml
+  # Same footer as the course site, plus a link to this site's source.
+  # The GitHub icon is decorative and hidden from screen readers.
+  page-footer:
+    left: |
+      [![](/assets/ropes_logo.svg){.lab-logo fig-alt="ROPES Lab logo"}](https://sites.rutgers.edu/ropes-lab/)
+      Energy Markets and Data Analytics · Rutgers University
+      [<i class="bi bi-github" aria-hidden="true"></i> Workshop source on GitHub](https://github.com/dmoored4/emda-workshops){.source-link}
 
 # Quarto's default "Submit" also becomes the search box's name, so screen readers
 # announced "Submit, search field" (see _accessibility.md, problem #10).
@@ -57,11 +63,18 @@ execute:
 format:
   html:
     # axe: true
-    theme: [cosmo, brand, emda.scss]   # course-site colors from _brand.yml; fonts and details from emda.scss
+    # emda.scss: an unmodified copy of the course site's styles.scss.
+    # workshops.scss: this site's additions and accessibility fixes (see _accessibility.md).
+    theme:
+      light: [cosmo, emda.scss, workshops.scss]
+    toc: false
+    grid:
+      sidebar-width: 248px
+      body-width: 800px
+      margin-width: 0px
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: false
     # SVG, not PNG: with the Julia engine, PNG plots come out as raw HTML and lose fig-alt
     # (see _accessibility.md, problem #2).
     fig-format: svg
-    css: styles.css   # accessibility fixes (see _accessibility.md)
-    toc: true
-    number-sections: true
-    toc-depth: 3
