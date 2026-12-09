@@ -19,6 +19,11 @@ website:
   # The leading "/" lets Quarto rewrite the path for pages in subfolders (e.g. ../assets/).
   page-footer:
     center: '<img src="/assets/ropes_logo.svg" alt="ROPES Lab" height="32">'
+    # Visible link text; the icon is decorative and hidden from screen readers.
+    # (Quarto drops `icon:` when an item also has `text:`, so the icon goes in the text as HTML.)
+    right:
+      - text: '<i class="bi bi-github" aria-hidden="true"></i> Source on GitHub'
+        href: https://github.com/dmoored4/energy-market-data-analytics
 
 # Light-only brand. Without this, Quarto 1.10 also builds a dark theme whose
 # code colors leak onto the light page (fails contrast; see _accessibility.md).
