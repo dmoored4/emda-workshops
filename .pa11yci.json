@@ -4,6 +4,7 @@
     "runners": ["axe"],
     "timeout": 60000,
     "wait": 3000,
+    "hideElements": ".aa-Label, .quarto-listing-sort, mjx-c",
     "chromeLaunchConfig": {
       "args": ["--no-sandbox"]
     }

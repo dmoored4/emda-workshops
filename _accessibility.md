@@ -23,6 +23,9 @@ Working reference for this site. The leading `_` keeps Quarto from publishing it
 
 1. **While writing:** run `quarto preview --profile a11y`. An axe-core report (WCAG 2.1 AA) appears at the bottom of each page. The profile lives in `_quarto-a11y.yml` and is never published.
 2. **On every push:** the GitHub Action runs pa11y-ci (axe-core, WCAG 2.1 AA) on every rendered page. See `.github/workflows/publish.yml`.
+   - pa11y also fails on axe's "needs review" items, where axe can't decide. A human checks each one.
+   - Items that were checked by hand and found to pass are excluded with `hideElements` in `.pa11yci.json` (problems #10–12). JSON has no comments, so the reasons live here.
+   - CI uses a newer axe (4.13) than the in-page report from step 1 (Quarto's bundled 4.10.3), so CI can flag things the preview doesn't.
 3. **Spot checks:** use the [WAVE extension](https://wave.webaim.org/extension/) to see the heading outline and alt text in place. Use the [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/), or the TPGi and Deque checkers that RADR names, for colors.
 4. **Before release:** do the VoiceOver pass below.
 
@@ -81,6 +84,21 @@ Only real problems that came up. Each entry says where it was found.
    - *Found:* branding prototype, 2026-12-08.
    - *Fix:* `brand: light: _brand.yml` in `_quarto.yml`, which stops the dark theme from being built. Verified with axe and a screenshot.
    - *Recheck* when upgrading Quarto.
+10. **Search box announced as "Submit."** Quarto's search box puts `aria-label="Submit"` on a `<label>`. That label names the search field, so screen readers say "Submit, search field".
+    - *Found:* first CI run, 2026-12-08, every page. axe `aria-prohibited-attr` (needs review).
+    - *Fix:* `language: search-submit-button-title: "Search"` in `_quarto.yml`. Verified: the field's accessible name is now "Search".
+    - *Excluded:* the `aria-label` on the `<label>` comes from Quarto's search library and is still there, but it does no harm now. pa11y ignores it via `.aa-Label`.
+    - *Recheck* when upgrading Quarto. If the `aria-label` is gone, remove `.aa-Label` from `hideElements`.
+11. **Sort menu contrast "could not be determined."**
+    - *Found:* first CI run, home-page listing. axe `color-contrast` (needs review): the menu's dropdown arrow is a background image.
+    - *Checked by hand:* text `#222222` on `#FFFFFF`, 15.9:1. pa11y ignores it via `.quarto-listing-sort`.
+    - *Alternative:* `sort-ui: false` in the listing removes the menu.
+    - *Recheck* if the theme colors change.
+12. **Math letters contrast "could not be determined."**
+    - *Found:* first CI run, `workshops/tools.html`, `\text{TODO}`. MathJax 4 draws each letter in its own `mjx-c` element, too short for axe to judge.
+    - *Checked by hand:* math text `#222222` on white, 15.9:1. pa11y ignores it via `mjx-c`. Only the letter boxes are excluded; the rest of the math markup is still checked.
+    - *Consequence:* CI can't see the contrast of colored math (`\color{…}`). Avoid it, or check each color by hand.
+    - *Recheck* when upgrading Quarto or MathJax.
 
 ## Open items
 

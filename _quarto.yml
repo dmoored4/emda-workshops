@@ -21,6 +21,11 @@ website:
 brand:
   light: _brand.yml
 
+# Quarto's default "Submit" also becomes the search box's name, so screen readers
+# announced "Submit, search field" (see _accessibility.md, problem #10).
+language:
+  search-submit-button-title: "Search"
+
 execute:
   freeze: auto   # re-run code only when a page's source changes; commit the _freeze/ folder
 
