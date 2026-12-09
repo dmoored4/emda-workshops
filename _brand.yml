@@ -1,6 +1,6 @@
-# Rutgers branding for the site (applied via `theme: [cosmo, brand]` in _quarto.yml).
-# Colors: Rutgers Visual Identity System User Guide (Oct 2025, rev. Jan 2026), p. 22.
-# All text colors below pass WCAG AA on white (see _accessibility.md).
+# Colors match the course site (ropes-lab.github.io/emda: Jekyll, just-the-docs v0.12, "emda" scheme).
+# Fonts and layout details are in emda.scss. Every text color here passes WCAG AA on white
+# and on the sidebar gray (see _accessibility.md).
 meta:
   name:
     full: Rutgers, The State University of New Jersey
@@ -8,40 +8,21 @@ meta:
 
 color:
   palette:
-    rutgers-red: "#CC0033"   # 5.81:1 on white
-    dark-gray: "#222222"     # 15.9:1 on white
-    mid-gray: "#666666"      # 5.74:1 on white
-    light-gray: "#EFEFEF"    # backgrounds only, not text
-  foreground: dark-gray
+    ropes-green: "#0F6E56"   # links; 6.2:1 on white, 5.74:1 on the sidebar gray
+    text-gray: "#5C5962"     # body text; 6.86:1 on white, 6.35:1 on the sidebar gray
+    heading-gray: "#27262B"  # headings; 15.0:1 on white
+    sidebar-gray: "#F5F6FA"  # sidebar background (backgrounds only)
+    border-gray: "#EEEBEE"   # borders (never text)
+  foreground: text-gray
   background: "#FFFFFF"
-  primary: rutgers-red
-  secondary: mid-gray
-  light: light-gray
-  dark: dark-gray
+  primary: ropes-green
+  secondary: text-gray
+  light: sidebar-gray
+  dark: heading-gray
 
-# FF Meta Pro is required only for the Rutgers signature. Fira Sans is a free
-# offshoot of Meta by the same designer; Fira Mono has no code ligatures.
 typography:
-  fonts:
-    - family: Fira Sans
-      source: google
-      weight: [400, 600]
-      style: [normal, italic]
-    - family: Fira Mono
-      source: google
-      weight: [400]
-  base: Fira Sans
-  headings:
-    family: Fira Sans
-    weight: 600
-  monospace: Fira Mono
   link:
-    color: rutgers-red
+    color: ropes-green
 
-# Official signature; must not be altered, at least 36 px tall, 25% clear space.
-logo:
-  images:
-    rutgers:
-      path: assets/R_sunj.svg
-      alt: "Rutgers, The State University of New Jersey"
-  medium: rutgers
+# No logo: like the course site, the sidebar shows the site title as text.
+# The Rutgers signature is still in assets/R_sunj.svg if it's wanted back.

@@ -1,0 +1,36 @@
+/*-- scss:defaults --*/
+// Match the course site, ropes-lab.github.io/emda (Jekyll, just-the-docs v0.12, "emda" scheme).
+// Colors are in _brand.yml. Accessibility notes: _accessibility.md.
+$font-family-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji";
+$font-family-monospace: "SFMono-Regular", Menlo, Consolas, monospace;
+$headings-font-weight: 500;
+$headings-color: #27262b;
+$code-block-bg: #ffffff;
+
+/*-- scss:rules --*/
+// Light page title, like his h1.
+h1, .quarto-title .title { font-weight: 300; }
+
+// Section headings at his weight (Quarto sets h2 to 600), with no rule underneath.
+main h2, main h3, main h4, main h5, main h6 { font-weight: 500; }
+h2 { border-bottom: none; }
+
+// Code blocks: white with a thin gray border.
+div.sourceCode { border: 1px solid #5c5962; border-radius: 4px; }
+
+// Sidebar: light gray with a thin right border; site title as text, like his.
+#quarto-sidebar { background-color: #f5f6fa; border-right: 1px solid #eeebee; }
+#quarto-sidebar .sidebar-title { font-size: 1.5rem; font-weight: 400; color: #27262b; }
+#quarto-sidebar .sidebar-header { border-bottom: 1px solid #eeebee; padding-bottom: 0.75rem; }
+
+// Sidebar links green like his navigation, the current page in bold. 5.74:1 on the sidebar gray.
+#quarto-sidebar .sidebar-link { color: #0f6e56; }
+#quarto-sidebar .sidebar-link.active { font-weight: 600; }
+
+// Links in text keep a visible underline. His underline color (#eeebee, 1.18:1) is nearly
+// invisible, which leaves color as the only cue (_accessibility.md, problem #14).
+main a:not(.nav-link):not(.anchorjs-link) { text-decoration-color: currentColor; }
+
+// Title-block labels (Author, Published): Quarto draws them at 80% opacity, which fades the
+// body gray below 4.5:1 (_accessibility.md, problem #13). Full opacity gives 6.86:1.
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading { opacity: 1; }

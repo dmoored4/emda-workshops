@@ -2,9 +2,9 @@ project:
   type: website
 
 website:
-  title: "Energy Market and Data Analytics"   # TODO: confirm official course title/number
+  title: "EMDA (16:540:559)"   # same as the course site, ropes-lab.github.io/emda; shown at the top of the sidebar
   sidebar:
-    style: floating
+    style: docked   # full-height sidebar, like the course site
     search: true
     contents:
       - text: Overview
@@ -40,7 +40,10 @@ execute:
 
 format:
   html:
-    theme: [cosmo, brand]   # Rutgers colors, fonts, logo from _brand.yml
+    theme: [cosmo, brand, emda.scss]   # course-site colors from _brand.yml; fonts and details from emda.scss
+    # SVG, not PNG: with the Julia engine, PNG plots come out as raw HTML and lose fig-alt
+    # (see _accessibility.md, problem #2).
+    fig-format: svg
     css: styles.css   # accessibility fixes (see _accessibility.md)
     toc: true
     number-sections: true
