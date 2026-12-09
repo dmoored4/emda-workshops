@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Daniel Moore">
-<meta name="dcterms.date" content="2027-01-01">
-<meta name="description" content="TODO: one sentence; shown in the home page listing">
+<meta name="dcterms.date" content="2027-02-08">
+<meta name="description" content="Set up and run a Monte Carlo resource adequacy model on a test system.">
 
-<title>TODO: Workshop title – EMDA (16:540:559)</title>
+<title>Monte Carlo reliability assessment – EMDA (16:540:559)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,41 +28,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -114,35 +79,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -182,7 +118,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/tools.html">TODO: Workshop title</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/01-resource-adequacy.html">Module I: Resource adequacy</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -229,8 +165,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../workshops/tools.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">TODO: Workshop title</span></a>
+  <a href="../workshops/00-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup and installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshops/01-resource-adequacy.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Module I: Resource adequacy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshops/02-capacity-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module II: Capacity planning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshops/03-production-cost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module III: Production cost</span></a>
   </div>
 </li>
       </ul>
@@ -240,30 +194,21 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#tools" id="toc-tools" class="nav-link active" data-scroll-target="#tools"><span class="header-section-number">1</span> Tools</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">2</span> Learning objectives</a></li>
-  <li><a href="#todo-first-section" id="toc-todo-first-section" class="nav-link" data-scroll-target="#todo-first-section"><span class="header-section-number">3</span> TODO: first section</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4</span> Summary</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/tools.html">TODO: Workshop title</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/01-resource-adequacy.html">Module I: Resource adequacy</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">TODO: Workshop title</h1>
-<p class="subtitle lead">TODO: Module and session</p>
+<h1 class="title">Monte Carlo reliability assessment</h1>
+<p class="subtitle lead">Module I: Resource Adequacy and Capacity Markets · Guided workshop</p>
 </div>
 
 <div>
   <div class="description">
-    TODO: one sentence; shown in the home page listing
+    Set up and run a Monte Carlo resource adequacy model on a test system.
   </div>
 </div>
 
@@ -280,7 +225,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">January 1, 2027</p>
+      <p class="date">February 8, 2027</p>
     </div>
   </div>
   
@@ -292,79 +237,18 @@ window.Quarto = {
 </header>
 
 
-<div class="download-links">
-<ul>
-<li><img src="../assets/jupyter.svg" alt="" style="height: 1.30em; width: 1.3em; object-fit: contain; vertical-align: -0.350em; margin-right: 0.3em;"><a href="../workshops/tools.ipynb" download="tools.ipynb">Download notebook (.ipynb)</a></li>
-<li><img src="../assets/quarto.svg" alt="" style="height: 0.95em; width: 1.3em; object-fit: contain; vertical-align: -0.175em; margin-right: 0.3em;"><a href="../workshops/tools.qmd" download="tools.qmd">Download Quarto source (.qmd)</a></li>
-</ul>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<section id="tools" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="tools"><span class="header-section-number">1</span> Tools</h2>
-<div id="loading-packages" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>, <span class="bu">Random</span>, <span class="bu">LinearAlgebra</span>, <span class="bu">StatsBase</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuMP</span>, <span class="bu">HiGHS</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">AlgebraOfGraphics</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2</span> Learning objectives</h2>
-<ul>
-<li>TODO</li>
-</ul>
-</section>
-<section id="todo-first-section" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="todo-first-section"><span class="header-section-number">3</span> TODO: first section</h2>
-<p>Inline math: <span class="math inline">\(x_t\)</span>. Display math:</p>
-<p><span class="math display">\[
-\text{TODO}
-\]</span></p>
-<div id="cell-fig-example-plot" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> <span class="fu">DataFrame</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  y <span class="op">=</span> <span class="fu">sin</span>.(<span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>))</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">draw</span>(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  AlgebraOfGraphics.<span class="fu">data</span>(df) <span class="op">*</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapping</span>(<span class="op">:</span>x, <span class="op">:</span>y) <span class="op">*</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">visual</span>(Lines) <span class="op">+</span> <span class="fu">visual</span>(Scatter))</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div id="fig-example-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-example-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="tools_files/figure-html/fig-example-plot-output-1.svg" class="img-fluid figure-img" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.
-</figcaption>
-</figure>
+<div class="callout-body-container">
+<p>The materials for this workshop will be posted before the session on February 8, 2027.</p>
 </div>
 </div>
 </div>
-<p>TODO: state the takeaway of <a href="#fig-example-plot" class="quarto-xref">Figure&nbsp;1</a> in a sentence. Screen reader users rely on this.</p>
-<div id="tbl-todo" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-todo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: TODO: what the table is for
-</figcaption>
-<div aria-describedby="tbl-todo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># code whose last line returns a table (e.g., a DataFrame)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-</section>
-<section id="summary" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="summary"><span class="header-section-number">4</span> Summary</h2>
-<ul>
-<li>TODO</li>
-</ul>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -440,7 +324,7 @@ Table&nbsp;1: TODO: what the table is for
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/dmoored4\.github\.io\/emda-workshops\/");
+        var filterRegex = new RegExp("https:\/\/dmoored4\.github\.io\/emda-workshops");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

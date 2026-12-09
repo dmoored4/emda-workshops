@@ -216,8 +216,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./workshops/tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TODO: Workshop title</span></a>
+  <a href="./workshops/00-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup and installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workshops/01-resource-adequacy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module I: Resource adequacy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workshops/02-capacity-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module II: Capacity planning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workshops/03-production-cost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module III: Production cost</span></a>
   </div>
 </li>
       </ul>
@@ -251,13 +269,9 @@ window.Quarto = {
 </header>
 
 
-<section id="about-this-site" class="level2">
-<h2 class="anchored" data-anchor-id="about-this-site">About this site</h2>
-<p>TODO: course overview (wait for the final syllabus).</p>
 
 
 
-</section>
 
 <div class="quarto-listing quarto-listing-container-table" id="listing-listing">
 <div class="listing-actions-group">
@@ -302,15 +316,54 @@ Description
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-date-sort="1798761600000" data-listing-file-modified-sort="1796844106293" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="127" data-listing-title-sort="TODO: Workshop title" data-listing-filename-sort="tools.qmd">
+<tr data-index="0" data-listing-date-sort="1800835200000" data-listing-file-modified-sort="1796846267884" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="127" data-listing-title-sort="Software introduction and installation guide" data-listing-filename-sort="00-setup.qmd">
 <td>
-<span class="listing-date">Jan 1, 2027</span>
+<span class="listing-date">Jan 25, 2027</span>
 </td>
 <td>
-<a href="./workshops/tools.html" class="title listing-title">TODO: Workshop title</a>
+<a href="./workshops/00-setup.html" class="title listing-title">Software introduction and installation guide</a>
 </td>
 <td>
-<span class="listing-description">TODO: one sentence; shown in the home page listing</span>
+<span class="listing-description">Install Julia and the course packages, and run a first example.</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-listing-date-sort="1802044800000" data-listing-file-modified-sort="1796846267886" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="17" data-listing-title-sort="Monte Carlo reliability assessment" data-listing-filename-sort="01-resource-adequacy.qmd">
+<td>
+<span class="listing-date">Feb 8, 2027</span>
+</td>
+<td>
+<a href="./workshops/01-resource-adequacy.html" class="title listing-title">Monte Carlo reliability assessment</a>
+</td>
+<td>
+<span class="listing-description">Set up and run a Monte Carlo resource adequacy model on a test system.</span>
+</td>
+
+</tr>
+
+<tr data-index="2" data-listing-date-sort="1804464000000" data-listing-file-modified-sort="1796846267886" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="17" data-listing-title-sort="Expansion planning model and k-means clustering" data-listing-filename-sort="02-capacity-planning.qmd">
+<td>
+<span class="listing-date">Mar 8, 2027</span>
+</td>
+<td>
+<a href="./workshops/02-capacity-planning.html" class="title listing-title">Expansion planning model and k-means clustering</a>
+</td>
+<td>
+<span class="listing-description">Build a capacity expansion planning model, with k-means clustering to choose representative days.</span>
+</td>
+
+</tr>
+
+<tr data-index="3" data-listing-date-sort="1808697600000" data-listing-file-modified-sort="1796846267886" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="17" data-listing-title-sort="SCUC/SCED production cost model and reserve requirements" data-listing-filename-sort="03-production-cost.qmd">
+<td>
+<span class="listing-date">Apr 26, 2027</span>
+</td>
+<td>
+<a href="./workshops/03-production-cost.html" class="title listing-title">SCUC/SCED production cost model and reserve requirements</a>
+</td>
+<td>
+<span class="listing-description">Implement a multi-period production cost model with reserves, and derive electricity prices from it.</span>
 </td>
 
 </tr>
@@ -392,7 +445,7 @@ Description
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/dmoored4\.github\.io\/emda-workshops\/");
+        var filterRegex = new RegExp("https:\/\/dmoored4\.github\.io\/emda-workshops");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

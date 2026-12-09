@@ -1,0 +1,15 @@
+---
+title: "SCUC/SCED production cost model and reserve requirements"
+subtitle: "Module III: Production Cost and Electricity Market Modeling · Guided workshop"
+author: "Daniel Moore"
+date: 2027-04-26   # session date, as on the course site's schedule (sorts the home page listing)
+description: "Implement a multi-period production cost model with reserves, and derive electricity prices from it."
+# Stub: the course site's schedule and sidebar already link here, so keep this file name.
+# When the content goes in: delete the callout and the next line, and add `engine: julia`
+# and the `execute:` options from _template.qmd.
+download-links: false   # no notebook yet
+---
+
+::: {.callout-note appearance="simple"}
+The materials for this workshop will be posted before the session on April 26, 2027.
+:::

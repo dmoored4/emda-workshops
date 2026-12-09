@@ -2,7 +2,10 @@
   {
     "listing": "/index.html",
     "items": [
-      "/workshops/tools.html"
+      "/workshops/00-setup.html",
+      "/workshops/01-resource-adequacy.html",
+      "/workshops/02-capacity-planning.html",
+      "/workshops/03-production-cost.html"
     ]
   }
 ]
