@@ -12,7 +12,7 @@ Working reference for this site. The leading `_` keeps Quarto from publishing it
 | Headings | YAML `title` is the only H1. The body starts at `##`. Never skip a level (`##` → `###` → `####`). |
 | Lists | Real Markdown lists (`-` or `1.`), never lines made to look like a list. |
 | Meaningful links | `[descriptive text](url)`. No bare URLs, no "click here", no icon-only links. |
-| Alt text | `#| fig-alt:` on every figure, under 120 characters, never starting "image of". Give the takeaway in the body text too. Use `fig-alt=""` only for decorative images. |
+| Alt text | `#| fig-alt:` on every figure, under 120 characters, never starting "image of". Give the takeaway in the body text too. Never leave it empty: `fig-alt: ""` gives the plot no alt attribute at all, which fails CI. Plots need `fig-format: svg` (problem #2). |
 | Tables | Real tables with a header row and a caption. Name every header cell, top-left included. No merged cells, no screenshots of tables. |
 | Color & contrast | Text contrast of at least 4.5:1. Color is never the only cue: also use line style, markers or labels. |
 | Math | LaTeX in `$…$` and `$$…$$`, rendered by MathJax (the Quarto default). Never show equations as images. |
@@ -35,6 +35,7 @@ Automated tools did **not** flag these in our audit, so check them by hand:
 - tables with no caption
 - unnamed Mermaid diagrams
 - whether math reads sensibly
+- links told apart only by color, when an underline exists but can't be seen (problem #14)
 
 ### VoiceOver pass (macOS, about 10 minutes per page)
 
@@ -56,7 +57,10 @@ Only real problems that came up. Each entry says where it was found.
 2. **Plots without alt text.**
    - *Found:* old site, 68 images, none with alt text.
    - *Fix:* `#| fig-alt:` in every figure cell (it is in `workshops/_template.qmd`).
-   - *To verify:* that the Julia engine passes it through to `<img alt>`.
+   - *Found again, 2026-12-09 (Quarto 1.11.9, CairoMakie):* with the default PNG output, the Julia engine emits the plot as a raw HTML `<img>`, and Quarto drops `fig-alt` with no warning. The image has no alt at all.
+   - *Fix:* `fig-format: svg` in `_quarto.yml`. The plot becomes a normal image with `alt` set from `fig-alt`. Verified on a CairoMakie plot.
+   - *Also:* `fig-alt: ""` leaves the `alt` attribute off entirely (axe `image-alt`, critical). Verified 2026-12-09.
+   - *Notebooks:* the `.ipynb` output has no place for alt text, and Quarto drops plot outputs from it. The HTML page is the accessible version.
 3. **Several H1s and skipped heading levels.**
    - *Found:* old site; body headings used `#`, and some went `#` → `###`.
    - *Fix:* body starts at `##` and never skips a level.
@@ -91,14 +95,25 @@ Only real problems that came up. Each entry says where it was found.
     - *Recheck* when upgrading Quarto. If the `aria-label` is gone, remove `.aa-Label` from `hideElements`.
 11. **Sort menu contrast "could not be determined."**
     - *Found:* first CI run, home-page listing. axe `color-contrast` (needs review): the menu's dropdown arrow is a background image.
-    - *Checked by hand:* text `#222222` on `#FFFFFF`, 15.9:1. pa11y ignores it via `.quarto-listing-sort`.
+    - *Checked by hand:* text `#222222` on `#FFFFFF`, 15.9:1. Rechecked after the restyle (2026-12-09): `#5C5962` on white, 6.86:1. pa11y ignores it via `.quarto-listing-sort`.
     - *Alternative:* `sort-ui: false` in the listing removes the menu.
     - *Recheck* if the theme colors change.
 12. **Math letters contrast "could not be determined."**
     - *Found:* first CI run, `workshops/tools.html`, `\text{TODO}`. MathJax 4 draws each letter in its own `mjx-c` element, too short for axe to judge.
-    - *Checked by hand:* math text `#222222` on white, 15.9:1. pa11y ignores it via `mjx-c`. Only the letter boxes are excluded; the rest of the math markup is still checked.
+    - *Checked by hand:* math text `#222222` on white, 15.9:1. Rechecked after the restyle (2026-12-09): `#5C5962` on white, 6.86:1. pa11y ignores it via `mjx-c`. Only the letter boxes are excluded; the rest of the math markup is still checked.
     - *Consequence:* CI can't see the contrast of colored math (`\color{…}`). Avoid it, or check each color by hand.
     - *Recheck* when upgrading Quarto or MathJax.
+
+13. **Title-block labels fade below 4.5:1.** Quarto draws "Author" and "Published" at `opacity: .8`. Over the course site's lighter body gray, that fails contrast.
+    - *Found:* restyle prototype, 2026-12-09. axe `color-contrast` (serious) on every workshop page.
+    - *Fix:* `opacity: 1` in `emda.scss`, which gives `#5C5962` on white at 6.86:1. Verified with axe.
+    - *Recheck* if the body text color changes.
+14. **Links told apart only by color.** The course site underlines links in `#EEEBEE`, which is 1.18:1 on white, so the underline is nearly invisible. Its link green and body gray are 1.11:1 apart. axe passes it because an underline technically exists.
+    - *Found:* reading the course site's stylesheet, 2026-12-09.
+    - *Fix:* `emda.scss` keeps the underline in the link's own color. This is the one deliberate difference from the course site's look.
+15. **Notebook download link disappears on narrow screens.** Quarto puts format links in the right margin, which is hidden below 992 px with no toggle. That includes people who zoom in (WCAG 1.4.10, Reflow).
+    - *Found:* notebook-link prototype, 2026-12-09.
+    - *Fix:* an empty `::: {.quarto-other-formats-target}` div near the top of every page. It is in `workshops/_template.qmd`. The link then sits in the page body. Verified at 1280 px and 500 px.
 
 ## Open items
 
