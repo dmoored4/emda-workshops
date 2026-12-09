@@ -155,9 +155,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      EMDA (16:540:559)
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workshops/tools.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/tools.html">TODO: Workshop title</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -224,8 +222,21 @@ window.Quarto = {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Workshops</span></span>
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Workshops</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshops/tools.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">TODO: Workshop title</span></a>
+  </div>
+</li>
+      </ul>
   </li>
     </ul>
     </div>
@@ -247,7 +258,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workshops/tools.html">Workshops</a></li><li class="breadcrumb-item"><a href="../workshops/tools.html">TODO: Workshop title</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">TODO: Workshop title</h1>
 <p class="subtitle lead">TODO: Module and session</p>
@@ -284,9 +295,12 @@ window.Quarto = {
 </header>
 
 
-<div class="quarto-other-formats-target">
-
-<div class="quarto-alternate-formats"><div class="quarto-title-meta-heading">Other Formats</div><div class="quarto-title-meta-contents"><p><a href="tools.ipynb" download="tools.ipynb"><i class="bi bi-journal-code"></i>Download notebook (.ipynb)</a></p></div></div></div>
+<div class="download-links">
+<ul>
+<li><img src="../assets/jupyter.svg" alt="" style="height: 1.30em; width: 1.3em; object-fit: contain; vertical-align: -0.350em; margin-right: 0.3em;"><a href="../workshops/tools.ipynb" download="tools.ipynb">Download notebook (.ipynb)</a></li>
+<li><img src="../assets/quarto.svg" alt="" style="height: 0.95em; width: 1.3em; object-fit: contain; vertical-align: -0.175em; margin-right: 0.3em;"><a href="../workshops/tools.qmd" download="tools.qmd">Download Quarto source (.qmd)</a></li>
+</ul>
+</div>
 <section id="tools" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="tools"><span class="header-section-number">1</span> Tools</h2>
 <div id="loading-packages" class="cell" data-execution_count="1">

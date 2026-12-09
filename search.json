@@ -24,34 +24,54 @@
     "href": "workshops/tools.html",
     "title": "TODO: Workshop title",
     "section": "",
-    "text": "Other FormatsDownload notebook (.ipynb)"
+    "text": "Download notebook (.ipynb)\nDownload Quarto source (.qmd)",
+    "crumbs": [
+      "Workshops",
+      "TODO: Workshop title"
+    ]
   },
   {
     "objectID": "workshops/tools.html#tools",
     "href": "workshops/tools.html#tools",
     "title": "TODO: Workshop title",
     "section": "1 Tools",
-    "text": "1 Tools\n\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics"
+    "text": "1 Tools\n\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics",
+    "crumbs": [
+      "Workshops",
+      "TODO: Workshop title"
+    ]
   },
   {
     "objectID": "workshops/tools.html#learning-objectives",
     "href": "workshops/tools.html#learning-objectives",
     "title": "TODO: Workshop title",
     "section": "2 Learning objectives",
-    "text": "2 Learning objectives\n\nTODO"
+    "text": "2 Learning objectives\n\nTODO",
+    "crumbs": [
+      "Workshops",
+      "TODO: Workshop title"
+    ]
   },
   {
     "objectID": "workshops/tools.html#todo-first-section",
     "href": "workshops/tools.html#todo-first-section",
     "title": "TODO: Workshop title",
     "section": "3 TODO: first section",
-    "text": "3 TODO: first section\nInline math: \\(x_t\\). Display math:\n\\[\n\\text{TODO}\n\\]\n\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n\n\n\n\n\n\n\nFigure 1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.\n\n\n\n\n\nTODO: state the takeaway of Figure 1 in a sentence. Screen reader users rely on this.\n\n\n\nTable 1: TODO: what the table is for\n\n\n# code whose last line returns a table (e.g., a DataFrame)"
+    "text": "3 TODO: first section\nInline math: \\(x_t\\). Display math:\n\\[\n\\text{TODO}\n\\]\n\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n\n\n\n\n\n\n\nFigure 1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.\n\n\n\n\n\nTODO: state the takeaway of Figure 1 in a sentence. Screen reader users rely on this.\n\n\n\nTable 1: TODO: what the table is for\n\n\n# code whose last line returns a table (e.g., a DataFrame)",
+    "crumbs": [
+      "Workshops",
+      "TODO: Workshop title"
+    ]
   },
   {
     "objectID": "workshops/tools.html#summary",
     "href": "workshops/tools.html#summary",
     "title": "TODO: Workshop title",
     "section": "4 Summary",
-    "text": "4 Summary\n\nTODO"
+    "text": "4 Summary\n\nTODO",
+    "crumbs": [
+      "Workshops",
+      "TODO: Workshop title"
+    ]
   }
 ]
