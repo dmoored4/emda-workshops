@@ -13,8 +13,12 @@ website:
         contents: []   # add one entry per page, e.g.:
           # - text: "#1 Resource adequacy (guided)"
           #   href: workshops/01-ra-guided.qmd
+  # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
+  favicon: assets/favicon.ico
+  # Raw HTML, not Markdown: a lone Markdown image becomes a captioned figure with no alt text.
+  # The leading "/" lets Quarto rewrite the path for pages in subfolders (e.g. ../assets/).
   page-footer:
-    center: "Rutgers, The State University of New Jersey"
+    center: '<img src="/assets/ropes_logo.svg" alt="ROPES Lab" height="32">'
 
 # Light-only brand. Without this, Quarto 1.10 also builds a dark theme whose
 # code colors leak onto the light page (fails contrast; see _accessibility.md).
