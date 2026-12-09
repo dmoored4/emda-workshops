@@ -1,9 +1,9 @@
 ---
-title: "TODO: Workshop title"
-subtitle: "TODO: Module and session"
+title: "Software introduction and installation guide"
+subtitle: "Introduction and Setup · Guided workshop"
 author: "Daniel Moore"
-date: 2027-01-01   # TODO: session date (sorts the listing on the home page)
-description: "TODO: one sentence; shown in the home page listing"
+date: 2027-01-25   # session date, as on the course site's schedule (sorts the home page listing)
+description: "Install Julia and the course packages, and run a first example."
 engine: julia
 execute:
   echo: true

@@ -9,6 +9,5 @@ listing:
   fields: [date, title, description]
 ---
 
-## About this site
 
-TODO: course overview (wait for the final syllabus).
+

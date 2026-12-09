@@ -1,8 +1,9 @@
 -- Adds download links at the top of each workshop page: the Jupyter notebook and the
 -- Quarto source. HTML pages only; the notebook itself gets nothing.
--- Used by workshops/_metadata.yml. The files are named after the page: tools.qmd -> tools.ipynb.
+-- Used by workshops/_metadata.yml. The files are named after the page: 00-setup.qmd -> 00-setup.ipynb.
+-- A page turns the links off with `download-links: false` (a stub with no notebook yet).
 function Pandoc(doc)
-  if not quarto.doc.is_format("html") then
+  if not quarto.doc.is_format("html") or doc.meta["download-links"] == false then
     return doc
   end
   local stem = pandoc.path.split_extension(pandoc.path.filename(quarto.doc.input_file))

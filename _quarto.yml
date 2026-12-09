@@ -9,6 +9,8 @@ project:
 # so the two sites look like one. Keep them in step when the course site changes.
 website:
   title: "EMDA (16:540:559)"   # same as the course site
+  # This site's address. The course site links here; never change it (check-course-site.py reads it).
+  site-url: "https://dmoored4.github.io/emda-workshops"
   # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
   favicon: assets/favicon.ico
   search:
@@ -24,8 +26,9 @@ website:
       - text: ROPES Lab on GitHub
         href: https://github.com/ropes-lab
 
-  # Left sidebar: the course site's pages (same names, order and URLs as its sidebar),
-  # then this site's workshops. The course site's pages open in the same tab.
+  # Left sidebar: the same entries as the course site's sidebar, in the same order. Its pages are
+  # links to it here (they open in the same tab), and this Workshops section is copied there as
+  # links to here. Add or rename a workshop in both. check-course-site.py checks they match.
   sidebar:
     style: docked
     contents:
@@ -39,10 +42,15 @@ website:
         href: https://ropes-lab.github.io/emda/team.html
       - section: Workshops
         href: index.qmd
-        contents:   # one entry per page; without `text:`, the page title is used
-          - href: workshops/tools.qmd
-          # - text: "#1 Resource adequacy (guided)"
-          #   href: workshops/01-ra-guided.qmd
+        contents:   # one entry per page, with `text:` (the course site can't read the page titles)
+          - text: Setup and installation
+            href: workshops/00-setup.qmd
+          - text: "Module I: Resource adequacy"
+            href: workshops/01-resource-adequacy.qmd
+          - text: "Module II: Capacity planning"
+            href: workshops/02-capacity-planning.qmd
+          - text: "Module III: Production cost"
+            href: workshops/03-production-cost.qmd
 
   # Same footer as the course site, plus a link to this site's source.
   # The GitHub icon is decorative and hidden from screen readers.

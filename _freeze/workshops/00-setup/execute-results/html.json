@@ -1,0 +1,12 @@
+{
+  "hash": "4784e98adb8a3d69e8e17d303412342f",
+  "result": {
+    "engine": "julia",
+    "markdown": "---\ntitle: \"Software introduction and installation guide\"\nsubtitle: \"Introduction and Setup · Guided workshop\"\nauthor: \"Daniel Moore\"\ndate: 2027-01-25   # session date, as on the course site's schedule (sorts the home page listing)\ndescription: \"Install Julia and the course packages, and run a first example.\"\nengine: julia\nexecute:\n  echo: true\n  warning: false\n---\n\n## Tools\n\n\n\n::: {#loading-packages .cell execution_count=1}\n``` {.julia .cell-code}\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics\n\n\n```\n:::\n\n\n\n\n\n## Learning objectives\n\n- TODO\n\n## TODO: first section\n\nInline math: $x_t$. Display math:\n\n$$\n\\text{TODO}\n$$\n\n::: {#cell-fig-example-plot .cell execution_count=1}\n``` {.julia .cell-code}\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n```\n\n::: {.cell-output .cell-output-display execution_count=1}\n![Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.](00-setup_files/figure-html/fig-example-plot-output-1.svg){#fig-example-plot fig-alt='Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.'}\n:::\n:::\n\n\n\nTODO: state the takeaway of @fig-example-plot in a sentence. Screen reader users rely on this.\n\n::: {#tbl-todo .cell tbl-cap='TODO: what the table is for' execution_count=1}\n``` {.julia .cell-code}\n# code whose last line returns a table (e.g., a DataFrame)\n```\n:::\n\n\n\n## Summary\n\n- TODO\n\n",
+    "supporting": [
+      "00-setup_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

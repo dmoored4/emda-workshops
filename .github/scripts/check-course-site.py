@@ -8,14 +8,17 @@ CI runs the same command (.github/workflows/checks.yml, job `sync`).
 What it checks:
   1. emda.scss is still an exact copy of the course site's styles.scss.
   2. The parts of _quarto.yml that set the look still match the course site's _quarto.yml:
-     title, search, navbar, sidebar style and pages, footer, theme, and the html format options.
+     title, search, navbar, sidebar style and entries, footer, theme, and the html format options.
+     The two sidebars list the same entries, so a workshop added to only one of them is reported.
   3. The Quarto version pinned in this repo's workflows is the one the live course site was built with.
 
 Differences that are on purpose, and so are not reported:
   - the course site's styles.scss is called emda.scss here, and workshops.scss is added after it;
   - the course site's images/ folder is assets/ here;
-  - this sidebar links to the course site's pages by URL (policies.qmd -> .../policies.html),
-    and has a Workshops section after them;
+  - in each sidebar, the other site's pages are links to it by URL: here policies.qmd is
+    .../emda/policies.html, and there workshops/00-setup.qmd is .../emda-workshops/workshops/00-setup.html;
+  - this sidebar may have entries after the course site's (its Workshops section, until the
+    course site has one too): they are listed as a note, not reported;
   - this footer has one more line at the end (the source link);
   - website keys only the course site needs (description, site-url), and any key only this site has.
 
@@ -83,6 +86,7 @@ if theirs_css != ours_css:
 T, O = quarto_config(course), quarto_config(HERE)
 tw, ow = T.get("website", {}), O.get("website", {})
 url = tw.get("site-url", COURSE_URL).rstrip("/")
+here_url = ow.get("site-url", "").rstrip("/")  # this site's address, from its _quarto.yml
 fix_yml = "copy the course site's setting into _quarto.yml"
 
 for key in ("title", "search", "navbar"):
@@ -93,10 +97,14 @@ same("website: sidebar: style", ts.get("style"), os_.get("style"), fix_yml)
 
 
 def as_course_link(item):
-    """A course-site sidebar entry, written as this site writes it: a link to the course site."""
+    """A course-site sidebar entry, written as this site writes it: the course site's own pages
+    become links to the course site, and its links to this site become this site's pages."""
     item = {"href": item} if isinstance(item, str) else dict(item)
     href = item.get("href")
-    if href and not re.match(r"[a-z]+:", href):
+    if href and here_url and (href.rstrip("/") == here_url or href.startswith(here_url + "/")):
+        page = href[len(here_url):].strip("/") or "index.html"
+        item["href"] = re.sub(r"\.html$", ".qmd", page)
+    elif href and not re.match(r"[a-z]+:", href):
         page = re.sub(r"\.(qmd|md|ipynb)$", ".html", href.lstrip("/"))
         item["href"] = f"{url}/" if page == "index.html" else f"{url}/{page}"
     if "contents" in item:
@@ -105,10 +113,15 @@ def as_course_link(item):
 
 
 expected = [as_course_link(i) for i in ts.get("contents", [])]
-same("website: sidebar: the course site's pages (the first entries of this sidebar)",
-     expected, os_.get("contents", [])[:len(expected)],
-     "make the first sidebar entries match the course site's: same text, in the same order, "
-     "each linking to its page on the course site")
+ours_sidebar = os_.get("contents", [])
+same("website: sidebar: the course site's entries (the first entries of this sidebar)",
+     expected, ours_sidebar[:len(expected)],
+     "make both sidebars list the same entries: same text, in the same order. The course site's "
+     "pages are links to it here, and this site's Workshops section is copied there as links to "
+     "this site (.qmd -> .html). A workshop added, renamed or removed here goes there too")
+for extra in ours_sidebar[len(expected):]:
+    name = extra if isinstance(extra, str) else extra.get("section") or extra.get("text") or extra.get("href")
+    print(f"Note: the course site's sidebar has no entry for this site's '{name}' yet.")
 
 tf, of = tw.get("page-footer", {}), ow.get("page-footer", {})
 for side in ("left", "center", "right"):
