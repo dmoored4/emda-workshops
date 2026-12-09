@@ -8,14 +8,18 @@ engine: julia
 execute:
   echo: true
   warning: false
+# To start a new page: copy this file to a name WITHOUT the leading underscore,
+# e.g. workshops/01-ra-guided.qmd. Files starting with "_" are never rendered.
+# Accessibility rules and fixes: see _accessibility.md in the project root.
+# Headings: the title above is the only level-1 heading; body starts at ##, never skip a level.
+# Notebook: each page is also rendered as a Jupyter notebook (see workshops/_metadata.yml).
+#   - Keep author notes in YAML comments like these: HTML comments become visible notebook cells.
+#   - Never hide code students need with `echo: false`: those cells are deleted from the notebook.
+#   - The empty div below holds the notebook download link; keep it on every page.
 ---
 
-<!--
-To start a new page: copy this file to a name WITHOUT the leading underscore,
-e.g. workshops/01-ra-guided.qmd. Files starting with "_" are never rendered.
-Accessibility rules and fixes: see _accessibility.md in the project root.
-Headings: the title above is the only level-1 heading; body starts at ##, never skip a level.
--->
+::: {.quarto-other-formats-target}
+:::
 
 ## Learning objectives
 

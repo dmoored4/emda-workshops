@@ -1,0 +1,16 @@
+# Settings for every page in workshops/ (merged with _quarto.yml; a page's own YAML wins).
+# Each page is rendered twice: the HTML page (the accessible version for reading) and a
+# Jupyter notebook that students download and run.
+format:
+  html: default
+  ipynb: default
+
+# The download link. The plain `html` entry stops Quarto 1.11 from also adding its default
+# "Jupyter" link (it adds defaults unless the list names a format as plain text).
+# Each page places the link in its body with an empty `.quarto-other-formats-target` div:
+# Quarto's default spot, the right margin, is hidden on narrow screens and when zoomed in.
+format-links:
+  - html
+  - format: ipynb
+    text: "Download notebook (.ipynb)"
+    icon: journal-code

@@ -10,6 +10,9 @@ execute:
   warning: false
 ---
 
+::: {.quarto-other-formats-target}
+:::
+
 ## Tools
 
 
@@ -23,15 +26,10 @@ using Distributions, Random, LinearAlgebra, StatsBase
 using JuMP, HiGHS
 using CairoMakie, AlgebraOfGraphics
 
+
 ```
 
 
-<!--
-To start a new page: copy this file to a name WITHOUT the leading underscore,
-e.g. workshops/01-ra-guided.qmd. Files starting with "_" are never rendered.
-Accessibility rules and fixes: see _accessibility.md in the project root.
-Headings: the title above is the only level-1 heading; body starts at ##, never skip a level.
--->
 
 ## Learning objectives
 
@@ -46,14 +44,23 @@ $$
 $$
 
 ```{julia}
-#| label: fig-todo
-#| fig-cap: "TODO: caption shown under the figure"
-#| fig-alt: "TODO: under 120 characters; what the figure shows. Do not start with 'image of'."
+#| label: fig-example-plot
+#| fig-cap: "Simple plot of a sin function by using DataFrames and AlgebraOfGraphics."
+#| fig-alt: "Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3."
 
-# plotting code here
+df = DataFrame(
+  x = range(0, 2π, 50),
+  y = sin.(range(0, 2π, 50))
+)
+
+draw(
+  AlgebraOfGraphics.data(df) *
+  mapping(:x, :y) *
+  (visual(Lines) + visual(Scatter))
+)
 ```
 
-TODO: state the takeaway of @fig-todo in a sentence. Screen reader users rely on this.
+TODO: state the takeaway of @fig-example-plot in a sentence. Screen reader users rely on this.
 
 ```{julia}
 #| label: tbl-todo
