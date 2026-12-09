@@ -15,12 +15,12 @@
 
 **TODO: one-sentence description of the site.**
 
-[**Visit the course site**](https://dmoored4.github.io/energy-market-data-analytics/)
+[**Visit the course site**](https://dmoored4.github.io/emda-workshops/)
 
 <!-- Status badges: each one links to where its status can be read -->
-[![Publish job status](https://img.shields.io/github/check-runs/dmoored4/energy-market-data-analytics/main?nameFilter=publish&label=publish)](https://github.com/dmoored4/energy-market-data-analytics/actions/workflows/publish.yml)
-[![Accessibility check status](https://img.shields.io/github/check-runs/dmoored4/energy-market-data-analytics/main?nameFilter=accessibility&label=accessibility)](https://github.com/dmoored4/energy-market-data-analytics/actions/workflows/publish.yml)
-<!-- [![License](https://img.shields.io/github/license/dmoored4/energy-market-data-analytics)](LICENSE) -->
+[![Publish job status](https://img.shields.io/github/check-runs/dmoored4/emda-workshops/main?nameFilter=publish&label=publish)](https://github.com/dmoored4/emda-workshops/actions/workflows/publish.yml)
+[![Accessibility check status](https://img.shields.io/github/check-runs/dmoored4/emda-workshops/main?nameFilter=accessibility&label=accessibility)](https://github.com/dmoored4/emda-workshops/actions/workflows/publish.yml)
+<!-- [![License](https://img.shields.io/github/license/dmoored4/emda-workshops)](LICENSE) -->
 
 <!-- Fixed badges: the alt text says everything the badge says -->
 [![Accessibility target: WCAG 2.1 AA](https://img.shields.io/badge/accessibility%20target-WCAG%202.1%20AA-222222)](_accessibility.md)

@@ -39,7 +39,7 @@ website:
     # (Quarto drops `icon:` when an item also has `text:`, so the icon goes in the text as HTML.)
     right:
       - text: '<i class="bi bi-github" aria-hidden="true"></i> Source on GitHub'
-        href: https://github.com/dmoored4/energy-market-data-analytics
+        href: https://github.com/dmoored4/emda-workshops
 
 # Light-only brand. Without this, Quarto 1.10 also builds a dark theme whose
 # code colors leak onto the light page (fails contrast; see _accessibility.md).
