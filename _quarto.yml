@@ -7,6 +7,17 @@ website:
     style: docked   # full-height sidebar, like the course site
     search: true
     contents:
+      # Links back to the course site, same names and order as its navigation.
+      - section: "Course website"
+        contents:
+          - text: Course Info
+            href: https://ropes-lab.github.io/emda/
+          - text: Course Policies
+            href: https://ropes-lab.github.io/emda/policies/
+          - text: Schedule
+            href: https://ropes-lab.github.io/emda/schedule/
+          - text: Course Team
+            href: https://ropes-lab.github.io/emda/team/
       - text: Overview
         href: index.qmd
       - section: Workshops
