@@ -53,7 +53,7 @@ Only real problems that came up. Each entry says where it was found.
 
 1. **Captions fail contrast.** The Quarto `cosmo` gray `#6d7a86` is 4.39:1 on white.
    - *Found:* old simulations site audit, 2026-12-08: 129 elements on 10 pages (figure captions, table captions, section numbers). Reproduced on this site's theme.
-   - *Fix:* `styles.css` sets captions to Rutgers Mid Gray `#666666` (5.74:1). Verified with axe.
+   - *Fix:* `workshops.scss` sets captions to Rutgers Mid Gray `#666666` (5.74:1). Verified with axe. (Was `styles.css` until 2026-12-09.)
 2. **Plots without alt text.**
    - *Found:* old site, 68 images, none with alt text.
    - *Fix:* `#| fig-alt:` in every figure cell (it is in `workshops/_template.qmd`).
@@ -87,7 +87,8 @@ Only real problems that came up. Each entry says where it was found.
 9. **Dark code colors on a light page.** With `_brand.yml`, Quarto 1.10 also builds a dark theme. Its code-highlighting stylesheet stays active on the light page, so built-ins like `CSV` turn lime (1.37:1).
    - *Found:* branding prototype, 2026-12-08.
    - *Fix:* `brand: light: _brand.yml` in `_quarto.yml`, which stops the dark theme from being built. Verified with axe and a screenshot.
-   - *Recheck* when upgrading Quarto.
+   - *Now (2026-12-09):* `_brand.yml` is gone. The theme is `theme: light: [...]` only, as on the course site, so no dark theme is built. Code colors rechecked with axe on `workshops/tools.html`: 0 problems.
+   - *Recheck* when upgrading Quarto, or if a `_brand.yml` comes back.
 10. **Search box announced as "Submit."** Quarto's search box puts `aria-label="Submit"` on a `<label>`. That label names the search field, so screen readers say "Submit, search field".
     - *Found:* first CI run, 2026-12-08, every page. axe `aria-prohibited-attr` (needs review).
     - *Fix:* `language: search-submit-button-title: "Search"` in `_quarto.yml`. Verified: the field's accessible name is now "Search".
@@ -106,15 +107,25 @@ Only real problems that came up. Each entry says where it was found.
 
 13. **Title-block labels fade below 4.5:1.** Quarto draws "Author" and "Published" at `opacity: .8`. Over the course site's lighter body gray, that fails contrast.
     - *Found:* restyle prototype, 2026-12-09. axe `color-contrast` (serious) on every workshop page.
-    - *Fix:* `opacity: 1` in `emda.scss`, which gives `#5C5962` on white at 6.86:1. Verified with axe.
+    - *Fix:* `opacity: 1` in `workshops.scss`, which gives `#5C5962` on white at 6.86:1. Verified with axe.
     - *Recheck* if the body text color changes.
-14. **Links told apart only by color.** The course site underlines links in `#EEEBEE`, which is 1.18:1 on white, so the underline is nearly invisible. Its link green and body gray are 1.11:1 apart. axe passes it because an underline technically exists.
-    - *Found:* reading the course site's stylesheet, 2026-12-09.
-    - *Fix:* `emda.scss` keeps the underline in the link's own color. This is the one deliberate difference from the course site's look.
+14. **Links told apart only by color.** The course site's link green and body gray are 1.1:1 apart.
+    - *Found:* reading the course site's Jekyll stylesheet, 2026-12-09. Its underline was `#EEEBEE` (1.18:1 on white), nearly invisible; axe passed it because an underline technically existed.
+    - *Found again:* the course site's Quarto version (2026-12-09) has no underline at all (`$link-decoration: none`). axe `link-in-text-block` (serious) on its home and policies pages.
+    - *Fix:* `workshops.scss` underlines links in the page body in their own color. Verified with axe.
 15. **Notebook download link disappears on narrow screens.** Quarto puts format links in the right margin, which is hidden below 992 px with no toggle. That includes people who zoom in (WCAG 1.4.10, Reflow).
     - *Found:* notebook-link prototype, 2026-12-09.
     - *Fix (first):* an empty `::: {.quarto-other-formats-target}` div near the top of every page.
     - *Fix (now, 2026-12-09):* `workshops/download-links.lua` adds the notebook and `.qmd` links as a list in the page body, with visible link text; the Jupyter and Quarto logos are decorative (`alt=""`). Quarto's margin link is off (`format-links: false`). No marker div is needed in the pages. Verified with axe and by accessible name at 1280 px and 500 px.
+
+Problems #16–18 came from adopting the course site's Quarto stylesheet (`emda.scss`, an unmodified copy of its `styles.scss`), 2026-12-09. axe 4.13.0 with CI's settings found them on the course site itself, and on this site once the stylesheet was in. Each fix in `workshops.scss` is a small visible difference from the course site; they're also worth suggesting for the course site.
+
+16. **Footer text fails contrast.** `#959396` on white at 12 px is 3.04:1.
+    - *Fix:* body gray `#5C5962` (6.86:1). The footer's source link is green `#0F6E56` (6.2:1) and underlined. Verified with axe.
+17. **Current sidebar page: contrast "could not be determined."** The highlight is a gradient, which axe can't measure (needs review, so CI fails).
+    - *Fix:* a solid fill in the gradient's own color, `#EBEDF5`. Green on it: 5.3:1. Verified with axe.
+18. **Section numbers fail contrast.** Quarto lightens the body gray for them, to `#9D9AA1` (about 2.8:1). axe reports them as "too short to determine" (needs review).
+    - *Fix:* section numbers in body gray `#5C5962` (6.86:1). Verified with axe on headings and the table of contents.
 
 ## Open items
 
