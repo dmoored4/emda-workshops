@@ -1,0 +1,78 @@
+name: Course site checks
+
+# Two checks that keep this site in step with the course site (github.com/ropes-lab/emda,
+# ropes-lab.github.io/emda). Neither one blocks publishing: a failure marks the commit, or the
+# weekly run, with a red X. GitHub e-mails a failed scheduled run to whoever last edited the
+# `cron:` line below.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 11 * * 1"   # Mondays at 11:00 UTC (6 am Eastern in winter), before class
+  workflow_dispatch:       # also allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  # Broken links, in both directions. Settings are in lychee.toml.
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9   # same as publish.yml
+      # Uses the committed _freeze/, like publish.yml: no Julia here.
+      - name: Render site
+        run: quarto render
+
+      # 1. Every link on this site: its own pages and files, the course site, and the rest of the web.
+      - name: Check this site's links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: --config lychee.toml -- '_site/**/*.html'
+          output: lychee/this-site.md
+
+      # 2. The course site's links to this site and its repo, checked against the live site.
+      #    Its other links are not checked (delete the --exclude and --include lines to check them too).
+      #    Its pages are read from its sitemap, so new pages are picked up automatically.
+      - name: List the course site's pages
+        id: course-pages
+        run: |
+          urls=$(curl -sfL https://ropes-lab.github.io/emda/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | tr '\n' ' ')
+          if [ -z "$urls" ]; then echo "::error::Could not read the course site's sitemap.xml"; exit 1; fi
+          echo "Course site pages: $urls"
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+      - name: Check the course site's links to this site
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --config lychee.toml
+            --exclude '.*'
+            --include 'dmoored4\.github\.io/emda-workshops'
+            --include 'github\.com/dmoored4/emda-workshops'
+            -- ${{ steps.course-pages.outputs.urls }}
+          output: lychee/course-site.md
+          failIfEmpty: false   # passes when the course site has no such links yet
+
+  # Same look: emda.scss and the look-related parts of _quarto.yml still match the course site,
+  # and the Quarto version is the one the live course site was built with.
+  # Details: .github/scripts/check-course-site.py (it also runs locally).
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check out the course site
+        uses: actions/checkout@v5
+        with:
+          repository: ropes-lab/emda
+          path: course-site
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9   # same as publish.yml
+      - name: Compare with the course site
+        run: python3 .github/scripts/check-course-site.py course-site
