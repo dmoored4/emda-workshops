@@ -6,7 +6,8 @@
     "section": "",
     "text": "TODO: course overview (wait for the final syllabus).",
     "crumbs": [
-      "Overview"
+      "ROPES Lab",
+      "Workshops"
     ]
   },
   {
@@ -16,7 +17,8 @@
     "section": "",
     "text": "TODO: course overview (wait for the final syllabus).",
     "crumbs": [
-      "Overview"
+      "ROPES Lab",
+      "Workshops"
     ]
   },
   {
@@ -26,6 +28,7 @@
     "section": "",
     "text": "Download notebook (.ipynb)\nDownload Quarto source (.qmd)",
     "crumbs": [
+      "ROPES Lab",
       "Workshops",
       "TODO: Workshop title"
     ]
@@ -37,6 +40,7 @@
     "section": "1 Tools",
     "text": "1 Tools\n\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics",
     "crumbs": [
+      "ROPES Lab",
       "Workshops",
       "TODO: Workshop title"
     ]
@@ -48,6 +52,7 @@
     "section": "2 Learning objectives",
     "text": "2 Learning objectives\n\nTODO",
     "crumbs": [
+      "ROPES Lab",
       "Workshops",
       "TODO: Workshop title"
     ]
@@ -59,6 +64,7 @@
     "section": "3 TODO: first section",
     "text": "3 TODO: first section\nInline math: \\(x_t\\). Display math:\n\\[\n\\text{TODO}\n\\]\n\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n\n\n\n\n\n\n\nFigure 1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.\n\n\n\n\n\nTODO: state the takeaway of Figure 1 in a sentence. Screen reader users rely on this.\n\n\n\nTable 1: TODO: what the table is for\n\n\n# code whose last line returns a table (e.g., a DataFrame)",
     "crumbs": [
+      "ROPES Lab",
       "Workshops",
       "TODO: Workshop title"
     ]
@@ -70,6 +76,7 @@
     "section": "4 Summary",
     "text": "4 Summary\n\nTODO",
     "crumbs": [
+      "ROPES Lab",
       "Workshops",
       "TODO: Workshop title"
     ]
