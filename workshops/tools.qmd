@@ -10,9 +10,6 @@ execute:
   warning: false
 ---
 
-::: {.quarto-other-formats-target}
-:::
-
 ## Tools
 
 

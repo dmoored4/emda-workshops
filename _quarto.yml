@@ -1,5 +1,9 @@
 project:
   type: website
+  # Publish the workshop sources, for the "Download Quarto source" link (not the template).
+  resources:
+    - "workshops/*.qmd"
+    - "!workshops/_*.qmd"
 
 website:
   title: "EMDA (16:540:559)"   # same as the course site, ropes-lab.github.io/emda; shown at the top of the sidebar
@@ -21,7 +25,8 @@ website:
       - text: Overview
         href: index.qmd
       - section: Workshops
-        contents: []   # add one entry per page, e.g.:
+        contents:   # one entry per page; without `text:`, the page title is used
+          - href: workshops/tools.qmd
           # - text: "#1 Resource adequacy (guided)"
           #   href: workshops/01-ra-guided.qmd
   # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
@@ -51,6 +56,7 @@ execute:
 
 format:
   html:
+    # axe: true
     theme: [cosmo, brand, emda.scss]   # course-site colors from _brand.yml; fonts and details from emda.scss
     # SVG, not PNG: with the Julia engine, PNG plots come out as raw HTML and lose fig-alt
     # (see _accessibility.md, problem #2).

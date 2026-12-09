@@ -12,14 +12,13 @@ execute:
 # e.g. workshops/01-ra-guided.qmd. Files starting with "_" are never rendered.
 # Accessibility rules and fixes: see _accessibility.md in the project root.
 # Headings: the title above is the only level-1 heading; body starts at ##, never skip a level.
-# Notebook: each page is also rendered as a Jupyter notebook (see workshops/_metadata.yml).
-#   - Keep author notes in YAML comments like these: HTML comments become visible notebook cells.
-#   - Never hide code students need with `echo: false`: those cells are deleted from the notebook.
-#   - The empty div below holds the notebook download link; keep it on every page.
+# Downloads: each page also gets a Jupyter notebook and its .qmd source, linked at the top
+# of the page (workshops/download-links.lua).
+#   - Students download this file as it is: delete these notes in your copy.
+#   - Never put solutions in a page, even hidden: `echo: false` hides code on the web page,
+#     but it still ships in the .qmd (and is deleted from the notebook).
+#   - HTML comments become visible notebook cells; don't use them.
 ---
-
-::: {.quarto-other-formats-target}
-:::
 
 ## Learning objectives
 

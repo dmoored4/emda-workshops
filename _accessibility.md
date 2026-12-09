@@ -113,7 +113,8 @@ Only real problems that came up. Each entry says where it was found.
     - *Fix:* `emda.scss` keeps the underline in the link's own color. This is the one deliberate difference from the course site's look.
 15. **Notebook download link disappears on narrow screens.** Quarto puts format links in the right margin, which is hidden below 992 px with no toggle. That includes people who zoom in (WCAG 1.4.10, Reflow).
     - *Found:* notebook-link prototype, 2026-12-09.
-    - *Fix:* an empty `::: {.quarto-other-formats-target}` div near the top of every page. It is in `workshops/_template.qmd`. The link then sits in the page body. Verified at 1280 px and 500 px.
+    - *Fix (first):* an empty `::: {.quarto-other-formats-target}` div near the top of every page.
+    - *Fix (now, 2026-12-09):* `workshops/download-links.lua` adds the notebook and `.qmd` links as a list in the page body, with visible link text; the Jupyter and Quarto logos are decorative (`alt=""`). Quarto's margin link is off (`format-links: false`). No marker div is needed in the pages. Verified with axe and by accessible name at 1280 px and 500 px.
 
 ## Open items
 
