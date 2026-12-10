@@ -145,6 +145,10 @@ Problems #16–18 came from adopting the course site's Quarto stylesheet (`emda.
     - *Fix:* a solid fill in the gradient's own color, `#EBEDF5`. Green on it: 5.3:1. Verified with axe.
 18. **Section numbers fail contrast.** Quarto lightens the body gray for them, to `#9D9AA1` (about 2.8:1). axe reports them as "too short to determine" (needs review).
     - *Fix:* section numbers in body gray `#5C5962` (6.86:1). Verified with axe on headings and the table of contents.
+19. **Callout titles fade below 4.5:1.** Quarto draws the callout header at `opacity: 85%` (75% for the simple style). That fades the body-gray title over the light header tint, the same kind of problem as #13.
+    - *Found:* first use of callouts on the site, `workshops/00-setup.qmd`, 2026-12-09. axe `color-contrast` (serious) on both `callout-note` headers: `#74727A` on `#ECF4FC`, 4.26:1.
+    - *Fix:* `opacity: 1` on the callout header in `workshops.scss`, which gives `#5C5962` on the note tint `#E9F2FC` at 6.07:1. The other callout tints are at least as light, so their titles pass by a wider margin. Verified with axe.
+    - *Recheck* if the body text color changes.
 
 ## Open items
 

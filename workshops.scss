@@ -35,6 +35,13 @@ main a:not(.nav-link):not(.anchorjs-link) { text-decoration: underline; }
 // which fades the body gray below 4.5:1. Full opacity: 6.86:1.
 #title-block-header.quarto-title-block.default .quarto-title-meta-heading { opacity: 1; }
 
+// #19 Callout titles: Quarto draws the callout header at 85% opacity (75% for the
+// simple style), which fades the body-gray title over the light header tint.
+// axe measures the note title at 4.26:1. Full opacity gives #5C5962 on the note
+// tint (#E9F2FC) at 6.07:1.
+.callout.callout-style-default > div.callout-header,
+.callout.callout-style-simple > div.callout-header { opacity: 1; }
+
 // ---- Workshop pages ----
 // "On this page" back to Quarto's size; the course site's h2 rule would make it 1.5rem.
 #quarto-content nav[role="doc-toc"] > h2 { font-size: 0.875rem; margin-top: 0.3rem; }
