@@ -8,7 +8,7 @@
 
 <meta name="author" content="Daniel Moore">
 <meta name="dcterms.date" content="2027-01-25">
-<meta name="description" content="Install Julia and the course packages, and run a first example.">
+<meta name="description" content="Install Julia and the course packages, pick a working environment, and run a first model.">
 
 <title>Software introduction and installation guide – EMDA (16:540:559)</title>
 <style>
@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -113,6 +113,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -263,10 +266,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#tools" id="toc-tools" class="nav-link active" data-scroll-target="#tools"><span class="header-section-number">1</span> Tools</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">2</span> Learning objectives</a></li>
-  <li><a href="#todo-first-section" id="toc-todo-first-section" class="nav-link" data-scroll-target="#todo-first-section"><span class="header-section-number">3</span> TODO: first section</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4</span> Summary</a></li>
+  <li><a href="#what-this-page-is-and-isnt" id="toc-what-this-page-is-and-isnt" class="nav-link active" data-scroll-target="#what-this-page-is-and-isnt"><span class="header-section-number">1</span> What this page is (and isn’t)</a></li>
+  <li><a href="#what-youll-have-when-youre-done" id="toc-what-youll-have-when-youre-done" class="nav-link" data-scroll-target="#what-youll-have-when-youre-done"><span class="header-section-number">2</span> What you’ll have when you’re done</a></li>
+  <li><a href="#the-recommended-stack" id="toc-the-recommended-stack" class="nav-link" data-scroll-target="#the-recommended-stack"><span class="header-section-number">3</span> The recommended stack</a></li>
+  <li><a href="#install-the-stack" id="toc-install-the-stack" class="nav-link" data-scroll-target="#install-the-stack"><span class="header-section-number">4</span> Install the stack</a></li>
+  <li><a href="#choosing-where-you-work" id="toc-choosing-where-you-work" class="nav-link" data-scroll-target="#choosing-where-you-work"><span class="header-section-number">5</span> Choosing where you work</a></li>
+  <li><a href="#how-the-workshops-are-built" id="toc-how-the-workshops-are-built" class="nav-link" data-scroll-target="#how-the-workshops-are-built"><span class="header-section-number">6</span> How the workshops are built</a></li>
+  <li><a href="#verify-your-setup" id="toc-verify-your-setup" class="nav-link" data-scroll-target="#verify-your-setup"><span class="header-section-number">7</span> Verify your setup</a></li>
+  <li><a href="#solvers" id="toc-solvers" class="nav-link" data-scroll-target="#solvers"><span class="header-section-number">8</span> Solvers</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9</span> Summary</a></li>
+  <li><a href="#appendix-alternative-stacks" id="toc-appendix-alternative-stacks" class="nav-link" data-scroll-target="#appendix-alternative-stacks"><span class="header-section-number">10</span> Appendix: alternative stacks</a></li>
   </ul>
 </nav>
     </div>
@@ -281,7 +290,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Install Julia and the course packages, and run a first example.
+    Install Julia and the course packages, pick a working environment, and run a first model.
   </div>
 </div>
 
@@ -316,70 +325,257 @@ window.Quarto = {
 <li><img src="../assets/quarto.svg" alt="" style="height: 0.95em; width: 1.3em; object-fit: contain; vertical-align: -0.175em; margin-right: 0.3em;"><a href="../workshops/00-setup.qmd" download="00-setup.qmd">Download Quarto source (.qmd)</a></li>
 </ul>
 </div>
-<section id="tools" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="tools"><span class="header-section-number">1</span> Tools</h2>
+<section id="what-this-page-is-and-isnt" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-this-page-is-and-isnt"><span class="header-section-number">1</span> What this page is (and isn’t)</h2>
+<p>This is not another install guide. Plenty of excellent, well-maintained ones already exist, and each link below points to one. The goal here is narrower: to name the <strong>recommended stack</strong> for the workshops in one place, say briefly why each piece is on the list, and get you to a working setup you can verify.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The workshops are built around a specific set of tools, but you are <strong>not required</strong> to use them. If you can accomplish the tasks and explain what the code is doing, you have met the objective, whatever you used to get there. The trade-off is practical: the recommended stack is what the materials ship in and what we can help you debug. Stray from it and you are a bit more on your own.</p>
+</div>
+</div>
+</section>
+<section id="what-youll-have-when-youre-done" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="what-youll-have-when-youre-done"><span class="header-section-number">2</span> What you’ll have when you’re done</h2>
+<ul>
+<li>Julia installed and on your path.</li>
+<li>Pluto installed — the recommended way to write your own work — which manages its packages for you, so there is nothing more to set up.</li>
+<li>The course packages available: automatically inside Pluto, or added by hand if you use one of the other environments.</li>
+<li>A first model solved and a first figure drawn, confirming the whole stack works.</li>
+</ul>
+</section>
+<section id="the-recommended-stack" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="the-recommended-stack"><span class="header-section-number">3</span> The recommended stack</h2>
+<p>Everything below is <strong>free and open-source</strong>, performant enough for real problems, and in active use in power-systems and energy research. The one exception is a handful of commercial solvers, covered in <a href="#solvers">Solvers</a> — and the skills you build with them transfer to any modeling framework.</p>
+<ul>
+<li><strong>Language — <a href="https://julialang.org/">Julia</a>.</strong> Compiled, so it runs close to C speed, yet it reads like a high-level scripting language. Its ecosystem for optimization and scientific computing is unusually strong, which is why the field has adopted it. If Julia is new to you, the JuMP project’s <a href="https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_julia/">short Julia primer</a> is aimed squarely at this audience, and the <a href="https://julialang.org/learning/">Julia learning page</a> collects fuller introductions.</li>
+<li><strong>Data wrangling — <a href="https://csv.juliadata.org/">CSV.jl</a> and <a href="https://dataframes.juliadata.org/">DataFrames.jl</a>.</strong> Read tabular data in, then filter, join, group, and summarize it. DataFrames is Julia’s counterpart to Python’s pandas or R’s data frames, and its <a href="https://dataframes.juliadata.org/stable/man/basics/">First Steps with DataFrames.jl</a> tutorial is the place to begin.</li>
+<li><strong>Optimization modeling — <a href="https://jump.dev/">JuMP</a>.</strong> A modeling language embedded in Julia: you write models that look like the mathematics, and you can change the underlying solver without rewriting them. This is the heart of the workshops. Work through <a href="https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_JuMP/">Getting started with JuMP</a> for the essentials, then <a href="https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_data_and_plotting/">Getting started with data and plotting</a> to see a model built from a real dataset.</li>
+<li><strong>Visualization — <a href="https://docs.makie.org/">Makie</a> (the <code>CairoMakie</code> backend) with <a href="https://aog.makie.org/">AlgebraOfGraphics</a>.</strong> CairoMakie produces publication-quality static figures, and AlgebraOfGraphics adds a grammar-of-graphics layer that plots directly from a DataFrame. The <a href="https://aog.makie.org/stable/tutorials/intro-i">AlgebraOfGraphics fundamentals tutorial</a> is the natural starting point; for the Makie layer beneath it, see <a href="https://docs.makie.org/stable/tutorials/getting-started.html">Getting started with Makie</a>.</li>
+<li><strong>Authoring — <a href="https://quarto.org/">Quarto</a>.</strong> The publishing system that builds this site and every workshop from plain-text <code>.qmd</code> source, turning one file into HTML, slides, PDF, and more. <a href="#how-the-workshops-are-built">How the workshops are built</a> explains why it is a good fit and where to read more.</li>
+</ul>
+<p>A few supporting packages round things out: <code>Distributions</code>, <code>StatsBase</code>, <code>Random</code>, and <code>LinearAlgebra</code>, which cover probability, statistics, and basic linear algebra. They install alongside the rest in the step below, and Distributions has a brief <a href="https://juliastats.org/Distributions.jl/stable/starting/">Getting Started</a> page if you would like an orientation.</p>
+</section>
+<section id="install-the-stack" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="install-the-stack"><span class="header-section-number">4</span> Install the stack</h2>
+<p>Everyone needs Julia itself. From there, the recommended way to work — Pluto — needs only one more package and looks after everything else; the other environments ask you to install the course packages yourself.</p>
+<p>First, <strong>install Julia</strong> with the official installer, <a href="https://julialang.org/install/">juliaup</a>. It is a single command and also manages Julia versions, so you can match the course version later without reinstalling.</p>
+<p>Then <strong>install Pluto.</strong> Start Julia by running <code>julia</code> in a terminal, press <code>]</code> to enter the package manager, and add it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pkg<span class="op">&gt;</span> add Pluto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Press Backspace to leave the package manager, then start Pluto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>julia<span class="op">&gt;</span> <span class="im">using</span> <span class="bu">Pluto;</span> Pluto.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pluto opens in your browser. From here it manages packages for you: each notebook installs and pins the packages its code uses, so you never add the modeling, data, or plotting packages by hand, and your notebooks stay reproducible because the exact versions travel inside them. The next section explains how to work in it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>If you use Quarto, Jupyter, or scripts instead
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These environments share one Julia environment rather than giving each notebook its own, so you install the course packages yourself. Start Julia, press <code>]</code>, and add them in a single line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pkg<span class="op">&gt;</span> add CSV DataFrames Distributions StatsBase JuMP HiGHS CairoMakie AlgebraOfGraphics</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>Random</code> and <code>LinearAlgebra</code> come with Julia and need no install. Because you started Julia without pointing it at a particular project, these go into your <strong>global environment</strong>, where every session can see them. If you would prefer each project to carry its own pinned versions, the <a href="https://pkgdocs.julialang.org/">Pkg documentation</a> covers project environments.</p>
+</div>
+</div>
+</section>
+<section id="choosing-where-you-work" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="choosing-where-you-work"><span class="header-section-number">5</span> Choosing where you work</h2>
+<p>The recommendation for your own work is <strong><a href="https://plutojl.org/">Pluto.jl</a></strong>. Write your code in a Pluto notebook, and when you need to submit something, export it from the notebook as a static HTML file or a PDF. It is the quickest setup here — you added it in the step above, and it manages its own packages — and its cells re-run automatically whenever a value they depend on changes, which makes cause and effect easy to follow while you are still learning the language. For most students this is all you need.</p>
+<p>Two other environments are worth knowing if one suits you better:</p>
+<ul>
+<li><strong>A <a href="https://jupyter.org/">Jupyter</a> notebook (<code>.ipynb</code>)</strong> fits you if you already work in Jupyter. Each workshop offers one as a download at the top of the page, and you run Julia in it through <a href="https://github.com/JuliaLang/IJulia.jl">IJulia</a>.</li>
+<li><strong>A plain <code>.jl</code> script</strong>, in <a href="https://code.visualstudio.com/">VS Code</a> with the <a href="https://www.julia-vscode.org/">Julia extension</a> or any editor you prefer, is the most direct way to work in pure code, running a line or a block at a time.</li>
+</ul>
+<p>Whichever you choose, you remain free to use something else entirely, as noted at the top of the page, as long as you can carry out the tasks and explain what the code is doing.</p>
+</section>
+<section id="how-the-workshops-are-built" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="how-the-workshops-are-built"><span class="header-section-number">6</span> How the workshops are built</h2>
+<p>This site and every workshop on it are built with <strong><a href="https://quarto.org/">Quarto</a></strong>. A workshop is a single plain-text <code>.qmd</code> file that holds prose, mathematics, and runnable code together; Quarto runs the code, places the results in the document, and renders the finished page. Keeping the words, the equations, and the code in one source pays off in two ways especially: the figures and tables are produced by the code on the page rather than pasted in, so they cannot quietly fall out of step with the analysis, and that single source can be published in several formats without being rewritten.</p>
+<p>The same source can also be published in <a href="https://quarto.org/docs/output-formats/all-formats.html">many formats</a> without being rewritten: Quarto can turn one <code>.qmd</code> into HTML, a <a href="https://quarto.org/docs/output-formats/pdf-basics.html">PDF</a> for printing or submission, <a href="https://quarto.org/docs/presentations/revealjs/">reveal.js slides</a>, and more. This page is published as the HTML you are reading and as the downloadable notebook linked at the top; for the rest, Quarto’s own documentation explains it far better than we could, and the <a href="https://quarto.org/docs/guide/">guide</a> is the place to start.</p>
+<p>If you would like your own work to read as a polished, reproducible document like this, Quarto is an excellent choice. It asks for a little more setup than Pluto — <a href="https://code.visualstudio.com/">VS Code</a> with the <a href="https://www.julia-vscode.org/">Julia</a> and <a href="https://quarto.org/docs/tools/vscode.html">Quarto</a> extensions and the <a href="https://quarto.org/docs/get-started/">Quarto program</a> itself — and its <a href="https://quarto.org/docs/visual-editor/">visual editor</a> gives you a word-processor-like view while you write.</p>
+</section>
+<section id="verify-your-setup" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="verify-your-setup"><span class="header-section-number">7</span> Verify your setup</h2>
+<p>Run the cells below in order. If all three succeed, the stack is working end to end.</p>
+<p>First, load the packages. If this cell finishes without error, every package is installed.</p>
 <div id="loading-packages" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>, <span class="bu">Random</span>, <span class="bu">LinearAlgebra</span>, <span class="bu">StatsBase</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuMP</span>, <span class="bu">HiGHS</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">AlgebraOfGraphics</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>, <span class="bu">Random</span>, <span class="bu">LinearAlgebra</span>, <span class="bu">StatsBase</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuMP</span>, <span class="bu">HiGHS</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">AlgebraOfGraphics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="learning-objectives" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2</span> Learning objectives</h2>
-<ul>
-<li>TODO</li>
-</ul>
-</section>
-<section id="todo-first-section" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="todo-first-section"><span class="header-section-number">3</span> TODO: first section</h2>
-<p>Inline math: <span class="math inline">\(x_t\)</span>. Display math:</p>
-<p><span class="math display">\[
-\text{TODO}
-\]</span></p>
-<div id="cell-fig-example-plot" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> <span class="fu">DataFrame</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  y <span class="op">=</span> <span class="fu">sin</span>.(<span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>))</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">draw</span>(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  AlgebraOfGraphics.<span class="fu">data</span>(df) <span class="op">*</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapping</span>(<span class="op">:</span>x, <span class="op">:</span>y) <span class="op">*</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">visual</span>(Lines) <span class="op">+</span> <span class="fu">visual</span>(Scatter))</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div id="fig-example-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-example-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="00-setup_files/figure-html/fig-example-plot-output-1.svg" class="img-fluid figure-img" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.
-</figcaption>
-</figure>
+<p>Next, build and solve a tiny optimization model — maximize <span class="math inline">\(3x + 2y\)</span> subject to <span class="math inline">\(x + y \le 10\)</span> with <span class="math inline">\(x, y \ge 0\)</span>. This exercises JuMP and the HiGHS solver together.</p>
+<div id="cell-first-model" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> <span class="fu">Model</span>(HiGHS.Optimizer)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set_silent</span>(model)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">@variable</span>(model, x <span class="op">&gt;=</span> <span class="fl">0</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">@variable</span>(model, y <span class="op">&gt;=</span> <span class="fl">0</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="pp">@constraint</span>(model, x <span class="op">+</span> y <span class="op">&lt;=</span> <span class="fl">10</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="pp">@objective</span>(model, Max, <span class="fl">3</span>x <span class="op">+</span> <span class="fl">2</span>y)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">optimize!</span>(model)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>(status <span class="op">=</span> <span class="fu">termination_status</span>(model),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a> objective <span class="op">=</span> <span class="fu">objective_value</span>(model))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="first-model" class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(status = OPTIMAL, objective = 30.0)</code></pre>
 </div>
 </div>
-</div>
-<p>TODO: state the takeaway of <a href="#fig-example-plot" class="quarto-xref">Figure&nbsp;1</a> in a sentence. Screen reader users rely on this.</p>
-<div id="tbl-todo" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<p>The solver should report an optimal objective of <strong>30</strong>. If you see that, JuMP and HiGHS are working. The optimal point itself goes in a DataFrame, which confirms the data-wrangling packages and table rendering:</p>
+<div class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataFrame</span>(variable <span class="op">=</span> [<span class="st">"x"</span>, <span class="st">"y"</span>], value <span class="op">=</span> [<span class="fu">value</span>(x), <span class="fu">value</span>(y)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-solution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-todo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: TODO: what the table is for
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Optimal values of the decision variables in the test model.
 </figcaption>
-<div aria-describedby="tbl-todo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># code whose last line returns a table (e.g., a DataFrame)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="tbl-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div><div style="float: left;"><span>2×2 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
+<table class="data-frame cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="columnLabelRow header">
+<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">variable</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">value</th>
+</tr>
+<tr class="columnLabelRow even">
+<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="dataRow odd">
+<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
+<td style="text-align: left;">x</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr class="dataRow even">
+<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
+<td style="text-align: left;">y</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </figure>
 </div>
+</div>
+<p>Finally, draw a figure to confirm the visualization stack.</p>
+<div id="cell-fig-check" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> <span class="fu">DataFrame</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  y <span class="op">=</span> <span class="fu">sin</span>.(<span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>π, <span class="fl">50</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">draw</span>(</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  AlgebraOfGraphics.<span class="fu">data</span>(df) <span class="op">*</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapping</span>(<span class="op">:</span>x, <span class="op">:</span>y) <span class="op">*</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">visual</span>(Lines) <span class="op">+</span> <span class="fu">visual</span>(Scatter))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div id="fig-check" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="00-setup_files/figure-html/fig-check-output-1.svg" class="img-fluid figure-img" alt="Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: One period of a sine wave, plotted from a DataFrame with AlgebraOfGraphics.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>If the curve in <a href="#fig-check" class="quarto-xref">Figure&nbsp;1</a> renders, CairoMakie and AlgebraOfGraphics are working, and your setup is complete.</p>
 </section>
-<section id="summary" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="summary"><span class="header-section-number">4</span> Summary</h2>
+<section id="solvers" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="solvers"><span class="header-section-number">8</span> Solvers</h2>
+<p>HiGHS is the course default: it is open-source, needs no license, and handles the linear, mixed-integer, and quadratic problems in these workshops well. JuMP can drive many other solvers, listed in its <a href="https://jump.dev/JuMP.jl/stable/installation/#Supported-solvers">supported-solvers table</a>.</p>
+<p>For a few large or hard problems we may use a <strong>commercial solver</strong> such as <a href="https://www.gurobi.com/">Gurobi</a>, which offers a <strong>free academic license</strong> and is often dramatically faster on big mixed-integer models. If we go there, we will say so in the workshop. Nothing about the models you write changes — in JuMP you swap one line, <code>Model(HiGHS.Optimizer)</code> for <code>Model(Gurobi.Optimizer)</code> — and the modeling skill is exactly the same one you would use in any other framework.</p>
+</section>
+<section id="summary" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="summary"><span class="header-section-number">9</span> Summary</h2>
 <ul>
-<li>TODO</li>
+<li>The recommended stack is Julia, with CSV and DataFrames for data, JuMP and HiGHS for optimization, CairoMakie and AlgebraOfGraphics for figures, and Quarto for authoring, all free and open-source.</li>
+<li>Install Julia with juliaup; for the recommended Pluto setup, add Pluto and let it manage packages, or add the course packages yourself in another environment.</li>
+<li>Write your own work in a Pluto notebook and export static HTML or a PDF to submit; Jupyter or a plain <code>.jl</code> script are alternatives.</li>
+<li>Quarto builds this site and every workshop from a single <code>.qmd</code> source, which can also be published as slides, a PDF, and more.</li>
+<li>You have met the objective if you can carry out the tasks and explain the code; the specific tools are a recommendation rather than a requirement.</li>
 </ul>
+</section>
+<section id="appendix-alternative-stacks" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="appendix-alternative-stacks"><span class="header-section-number">10</span> Appendix: alternative stacks</h2>
+<p>You do not need this to get started, and you may never need it. If you already work in another ecosystem, or you are curious how these tools compare, the table below is a rough map. For a current, well-maintained comparison of optimization tooling specifically, the <a href="https://jump.dev/JuMP.jl/stable/">JuMP documentation</a> and its <a href="https://jump.dev/JuMP.jl/stable/installation/#Supported-solvers">solver list</a> are better and more persistent references than anything we would duplicate here.</p>
+<table class="caption-top table">
+<caption>Alternative tools by role, with the course default alongside each. Commercial prices are approximate US list prices per seat for non-academic use as of late 2026; they change often, so confirm with the vendor before relying on them, and note that every commercial solver listed is free for academic use.</caption>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Course default</th>
+<th>Alternatives you may know</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Language</td>
+<td>Julia</td>
+<td>Python, R, MATLAB</td>
+<td>Julia, Python, and R are free and open-source. MATLAB is commercial, roughly $940 per seat per year, with toolboxes priced separately.</td>
+</tr>
+<tr class="even">
+<td>Data wrangling</td>
+<td>DataFrames.jl</td>
+<td>pandas / Polars (Python), dplyr (R)</td>
+<td>All open-source and broadly similar in capability.</td>
+</tr>
+<tr class="odd">
+<td>Optimization modeling</td>
+<td>JuMP</td>
+<td><a href="https://www.pyomo.org/">Pyomo</a>, <a href="https://www.cvxpy.org/">CVXPY</a>, <a href="https://ampl.com/">AMPL</a> / amplpy, gurobipy, GAMS</td>
+<td>Pyomo and CVXPY are open-source. AMPL and GAMS are commercial and priced by quote, with discounted or free academic tiers. gurobipy ships with Gurobi and needs a Gurobi license to solve large models.</td>
+</tr>
+<tr class="even">
+<td>Solver (open)</td>
+<td>HiGHS</td>
+<td>GLPK, Cbc/Clp, SCIP, Ipopt</td>
+<td>Free. They differ by problem class (LP, MIP, nonlinear).</td>
+</tr>
+<tr class="odd">
+<td>Solver (commercial)</td>
+<td>—</td>
+<td>Gurobi, CPLEX, Mosek</td>
+<td>Fastest on large problems, and <strong>free for academic use</strong>. Commercial prices are usually quoted per seat: Gurobi on the order of several thousand dollars a year, Mosek about $2,250 up front plus roughly $560 a year, CPLEX by quote (with a free, size-limited Community Edition).</td>
+</tr>
+<tr class="even">
+<td>Visualization</td>
+<td>Makie + AlgebraOfGraphics</td>
+<td>Plots.jl, Gadfly (Julia); matplotlib / Plotly (Python); ggplot2 (R); Power BI, Tableau</td>
+<td>The code libraries are all open-source. Power BI and Tableau are commercial, interactive business-intelligence tools: Power BI Pro is about $14 per user per month and Tableau Creator about $75 per user per month, though Power BI Desktop and Tableau Public are free.</td>
+</tr>
+<tr class="odd">
+<td>Authoring</td>
+<td>Quarto</td>
+<td>Jupyter, Pluto, R Markdown, LaTeX</td>
+<td>All open-source.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

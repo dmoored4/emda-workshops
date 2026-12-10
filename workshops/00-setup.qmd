@@ -3,16 +3,96 @@ title: "Software introduction and installation guide"
 subtitle: "Introduction and Setup · Guided workshop"
 author: "Daniel Moore"
 date: 2027-01-25   # session date, as on the course site's schedule (sorts the home page listing)
-description: "Install Julia and the course packages, and run a first example."
+description: "Install Julia and the course packages, pick a working environment, and run a first model."
 engine: julia
 execute:
   echo: true
   warning: false
 ---
 
-## Tools
+## What this page is (and isn't)
 
+This is not another install guide. Plenty of excellent, well-maintained ones already exist, and each link below points to one. The goal here is narrower: to name the **recommended stack** for the workshops in one place, say briefly why each piece is on the list, and get you to a working setup you can verify.
 
+::: callout-note
+The workshops are built around a specific set of tools, but you are **not required** to use them. If you can accomplish the tasks and explain what the code is doing, you have met the objective, whatever you used to get there. The trade-off is practical: the recommended stack is what the materials ship in and what we can help you debug. Stray from it and you are a bit more on your own.
+:::
+
+## What you'll have when you're done
+
+- Julia installed and on your path.
+- Pluto installed — the recommended way to write your own work — which manages its packages for you, so there is nothing more to set up.
+- The course packages available: automatically inside Pluto, or added by hand if you use one of the other environments.
+- A first model solved and a first figure drawn, confirming the whole stack works.
+
+## The recommended stack
+
+Everything below is **free and open-source**, performant enough for real problems, and in active use in power-systems and energy research. The one exception is a handful of commercial solvers, covered in [Solvers](#solvers) — and the skills you build with them transfer to any modeling framework.
+
+- **Language — [Julia](https://julialang.org/).** Compiled, so it runs close to C speed, yet it reads like a high-level scripting language. Its ecosystem for optimization and scientific computing is unusually strong, which is why the field has adopted it. If Julia is new to you, the JuMP project's [short Julia primer](https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_julia/) is aimed squarely at this audience, and the [Julia learning page](https://julialang.org/learning/) collects fuller introductions.
+- **Data wrangling — [CSV.jl](https://csv.juliadata.org/) and [DataFrames.jl](https://dataframes.juliadata.org/).** Read tabular data in, then filter, join, group, and summarize it. DataFrames is Julia's counterpart to Python's pandas or R's data frames, and its [First Steps with DataFrames.jl](https://dataframes.juliadata.org/stable/man/basics/) tutorial is the place to begin.
+- **Optimization modeling — [JuMP](https://jump.dev/).** A modeling language embedded in Julia: you write models that look like the mathematics, and you can change the underlying solver without rewriting them. This is the heart of the workshops. Work through [Getting started with JuMP](https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_JuMP/) for the essentials, then [Getting started with data and plotting](https://jump.dev/JuMP.jl/stable/tutorials/getting_started/getting_started_with_data_and_plotting/) to see a model built from a real dataset.
+- **Visualization — [Makie](https://docs.makie.org/) (the `CairoMakie` backend) with [AlgebraOfGraphics](https://aog.makie.org/).** CairoMakie produces publication-quality static figures, and AlgebraOfGraphics adds a grammar-of-graphics layer that plots directly from a DataFrame. The [AlgebraOfGraphics fundamentals tutorial](https://aog.makie.org/stable/tutorials/intro-i) is the natural starting point; for the Makie layer beneath it, see [Getting started with Makie](https://docs.makie.org/stable/tutorials/getting-started.html).
+- **Authoring — [Quarto](https://quarto.org/).** The publishing system that builds this site and every workshop from plain-text `.qmd` source, turning one file into HTML, slides, PDF, and more. [How the workshops are built](#how-the-workshops-are-built) explains why it is a good fit and where to read more.
+
+A few supporting packages round things out: `Distributions`, `StatsBase`, `Random`, and `LinearAlgebra`, which cover probability, statistics, and basic linear algebra. They install alongside the rest in the step below, and Distributions has a brief [Getting Started](https://juliastats.org/Distributions.jl/stable/starting/) page if you would like an orientation.
+
+## Install the stack
+
+Everyone needs Julia itself. From there, the recommended way to work — Pluto — needs only one more package and looks after everything else; the other environments ask you to install the course packages yourself.
+
+First, **install Julia** with the official installer, [juliaup](https://julialang.org/install/). It is a single command and also manages Julia versions, so you can match the course version later without reinstalling.
+
+Then **install Pluto.** Start Julia by running `julia` in a terminal, press `]` to enter the package manager, and add it:
+
+``` julia
+pkg> add Pluto
+```
+
+Press Backspace to leave the package manager, then start Pluto:
+
+``` julia
+julia> using Pluto; Pluto.run()
+```
+
+Pluto opens in your browser. From here it manages packages for you: each notebook installs and pins the packages its code uses, so you never add the modeling, data, or plotting packages by hand, and your notebooks stay reproducible because the exact versions travel inside them. The next section explains how to work in it.
+
+::: callout-note
+## If you use Quarto, Jupyter, or scripts instead
+
+These environments share one Julia environment rather than giving each notebook its own, so you install the course packages yourself. Start Julia, press `]`, and add them in a single line:
+
+``` julia
+pkg> add CSV DataFrames Distributions StatsBase JuMP HiGHS CairoMakie AlgebraOfGraphics
+```
+
+`Random` and `LinearAlgebra` come with Julia and need no install. Because you started Julia without pointing it at a particular project, these go into your **global environment**, where every session can see them. If you would prefer each project to carry its own pinned versions, the [Pkg documentation](https://pkgdocs.julialang.org/) covers project environments.
+:::
+
+## Choosing where you work {#choosing-where-you-work}
+
+The recommendation for your own work is **[Pluto.jl](https://plutojl.org/)**. Write your code in a Pluto notebook, and when you need to submit something, export it from the notebook as a static HTML file or a PDF. It is the quickest setup here — you added it in the step above, and it manages its own packages — and its cells re-run automatically whenever a value they depend on changes, which makes cause and effect easy to follow while you are still learning the language. For most students this is all you need.
+
+Two other environments are worth knowing if one suits you better:
+
+- **A [Jupyter](https://jupyter.org/) notebook (`.ipynb`)** fits you if you already work in Jupyter. Each workshop offers one as a download at the top of the page, and you run Julia in it through [IJulia](https://github.com/JuliaLang/IJulia.jl).
+- **A plain `.jl` script**, in [VS Code](https://code.visualstudio.com/) with the [Julia extension](https://www.julia-vscode.org/) or any editor you prefer, is the most direct way to work in pure code, running a line or a block at a time.
+
+Whichever you choose, you remain free to use something else entirely, as noted at the top of the page, as long as you can carry out the tasks and explain what the code is doing.
+
+## How the workshops are built {#how-the-workshops-are-built}
+
+This site and every workshop on it are built with **[Quarto](https://quarto.org/)**. A workshop is a single plain-text `.qmd` file that holds prose, mathematics, and runnable code together; Quarto runs the code, places the results in the document, and renders the finished page. Keeping the words, the equations, and the code in one source pays off in two ways especially: the figures and tables are produced by the code on the page rather than pasted in, so they cannot quietly fall out of step with the analysis, and that single source can be published in several formats without being rewritten.
+
+The same source can also be published in [many formats](https://quarto.org/docs/output-formats/all-formats.html) without being rewritten: Quarto can turn one `.qmd` into HTML, a [PDF](https://quarto.org/docs/output-formats/pdf-basics.html) for printing or submission, [reveal.js slides](https://quarto.org/docs/presentations/revealjs/), and more. This page is published as the HTML you are reading and as the downloadable notebook linked at the top; for the rest, Quarto's own documentation explains it far better than we could, and the [guide](https://quarto.org/docs/guide/) is the place to start.
+
+If you would like your own work to read as a polished, reproducible document like this, Quarto is an excellent choice. It asks for a little more setup than Pluto — [VS Code](https://code.visualstudio.com/) with the [Julia](https://www.julia-vscode.org/) and [Quarto](https://quarto.org/docs/tools/vscode.html) extensions and the [Quarto program](https://quarto.org/docs/get-started/) itself — and its [visual editor](https://quarto.org/docs/visual-editor/) gives you a word-processor-like view while you write.
+
+## Verify your setup
+
+Run the cells below in order. If all three succeed, the stack is working end to end.
+
+First, load the packages. If this cell finishes without error, every package is installed.
 
 ```{julia}
 #| label: loading-packages
@@ -22,27 +102,41 @@ using Distributions, Random, LinearAlgebra, StatsBase
 
 using JuMP, HiGHS
 using CairoMakie, AlgebraOfGraphics
-
-
 ```
 
-
-
-## Learning objectives
-
-- TODO
-
-## TODO: first section
-
-Inline math: $x_t$. Display math:
-
-$$
-\text{TODO}
-$$
+Next, build and solve a tiny optimization model — maximize $3x + 2y$ subject to $x + y \le 10$ with $x, y \ge 0$. This exercises JuMP and the HiGHS solver together.
 
 ```{julia}
-#| label: fig-example-plot
-#| fig-cap: "Simple plot of a sin function by using DataFrames and AlgebraOfGraphics."
+#| label: first-model
+
+model = Model(HiGHS.Optimizer)
+set_silent(model)
+
+@variable(model, x >= 0)
+@variable(model, y >= 0)
+@constraint(model, x + y <= 10)
+@objective(model, Max, 3x + 2y)
+
+optimize!(model)
+
+(status = termination_status(model),
+ objective = objective_value(model))
+```
+
+The solver should report an optimal objective of **30**. If you see that, JuMP and HiGHS are working. The optimal point itself goes in a DataFrame, which confirms the data-wrangling packages and table rendering:
+
+```{julia}
+#| label: tbl-solution
+#| tbl-cap: "Optimal values of the decision variables in the test model."
+
+DataFrame(variable = ["x", "y"], value = [value(x), value(y)])
+```
+
+Finally, draw a figure to confirm the visualization stack.
+
+```{julia}
+#| label: fig-check
+#| fig-cap: "One period of a sine wave, plotted from a DataFrame with AlgebraOfGraphics."
 #| fig-alt: "Line with dots tracing one period of sine: rises from 0 to 1 near x = 1.6, falls to −1 near x = 4.7, back to 0 at 6.3."
 
 df = DataFrame(
@@ -57,15 +151,34 @@ draw(
 )
 ```
 
-TODO: state the takeaway of @fig-example-plot in a sentence. Screen reader users rely on this.
+If the curve in @fig-check renders, CairoMakie and AlgebraOfGraphics are working, and your setup is complete.
 
-```{julia}
-#| label: tbl-todo
-#| tbl-cap: "TODO: what the table is for"
+## Solvers {#solvers}
 
-# code whose last line returns a table (e.g., a DataFrame)
-```
+HiGHS is the course default: it is open-source, needs no license, and handles the linear, mixed-integer, and quadratic problems in these workshops well. JuMP can drive many other solvers, listed in its [supported-solvers table](https://jump.dev/JuMP.jl/stable/installation/#Supported-solvers).
+
+For a few large or hard problems we may use a **commercial solver** such as [Gurobi](https://www.gurobi.com/), which offers a **free academic license** and is often dramatically faster on big mixed-integer models. If we go there, we will say so in the workshop. Nothing about the models you write changes — in JuMP you swap one line, `Model(HiGHS.Optimizer)` for `Model(Gurobi.Optimizer)` — and the modeling skill is exactly the same one you would use in any other framework.
 
 ## Summary
 
-- TODO
+- The recommended stack is Julia, with CSV and DataFrames for data, JuMP and HiGHS for optimization, CairoMakie and AlgebraOfGraphics for figures, and Quarto for authoring, all free and open-source.
+- Install Julia with juliaup; for the recommended Pluto setup, add Pluto and let it manage packages, or add the course packages yourself in another environment.
+- Write your own work in a Pluto notebook and export static HTML or a PDF to submit; Jupyter or a plain `.jl` script are alternatives.
+- Quarto builds this site and every workshop from a single `.qmd` source, which can also be published as slides, a PDF, and more.
+- You have met the objective if you can carry out the tasks and explain the code; the specific tools are a recommendation rather than a requirement.
+
+## Appendix: alternative stacks
+
+You do not need this to get started, and you may never need it. If you already work in another ecosystem, or you are curious how these tools compare, the table below is a rough map. For a current, well-maintained comparison of optimization tooling specifically, the [JuMP documentation](https://jump.dev/JuMP.jl/stable/) and its [solver list](https://jump.dev/JuMP.jl/stable/installation/#Supported-solvers) are better and more persistent references than anything we would duplicate here.
+
+| Role | Course default | Alternatives you may know | Notes |
+|--------------|----------------|-----------------------------|--------------|
+| Language | Julia | Python, R, MATLAB | Julia, Python, and R are free and open-source. MATLAB is commercial, roughly \$940 per seat per year, with toolboxes priced separately. |
+| Data wrangling | DataFrames.jl | pandas / Polars (Python), dplyr (R) | All open-source and broadly similar in capability. |
+| Optimization modeling | JuMP | [Pyomo](https://www.pyomo.org/), [CVXPY](https://www.cvxpy.org/), [AMPL](https://ampl.com/) / amplpy, gurobipy, GAMS | Pyomo and CVXPY are open-source. AMPL and GAMS are commercial and priced by quote, with discounted or free academic tiers. gurobipy ships with Gurobi and needs a Gurobi license to solve large models. |
+| Solver (open) | HiGHS | GLPK, Cbc/Clp, SCIP, Ipopt | Free. They differ by problem class (LP, MIP, nonlinear). |
+| Solver (commercial) | — | Gurobi, CPLEX, Mosek | Fastest on large problems, and **free for academic use**. Commercial prices are usually quoted per seat: Gurobi on the order of several thousand dollars a year, Mosek about \$2,250 up front plus roughly \$560 a year, CPLEX by quote (with a free, size-limited Community Edition). |
+| Visualization | Makie + AlgebraOfGraphics | Plots.jl, Gadfly (Julia); matplotlib / Plotly (Python); ggplot2 (R); Power BI, Tableau | The code libraries are all open-source. Power BI and Tableau are commercial, interactive business-intelligence tools: Power BI Pro is about \$14 per user per month and Tableau Creator about \$75 per user per month, though Power BI Desktop and Tableau Public are free. |
+| Authoring | Quarto | Jupyter, Pluto, R Markdown, LaTeX | All open-source. |
+
+: Alternative tools by role, with the course default alongside each. Commercial prices are approximate US list prices per seat for non-academic use as of late 2026; they change often, so confirm with the vendor before relying on them, and note that every commercial solver listed is free for academic use.

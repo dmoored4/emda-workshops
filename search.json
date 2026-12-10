@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Energy Markets and Data Analytics",
     "section": "",
-    "text": "Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nDescription\n\n\n\n\n\n\n\n\nJan 25, 2027\n\n\nSoftware introduction and installation guide\n\n\nInstall Julia and the course packages, and run a first example.\n\n\n\n\n\n\nFeb 8, 2027\n\n\nMonte Carlo reliability assessment\n\n\nSet up and run a Monte Carlo resource adequacy model on a test system.\n\n\n\n\n\n\nMar 8, 2027\n\n\nExpansion planning model and k-means clustering\n\n\nBuild a capacity expansion planning model, with k-means clustering to choose representative days.\n\n\n\n\n\n\nApr 26, 2027\n\n\nSCUC/SCED production cost model and reserve requirements\n\n\nImplement a multi-period production cost model with reserves, and derive electricity prices from it.\n\n\n\n\n\n\nNo matching items",
+    "text": "Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nDescription\n\n\n\n\n\n\n\n\nJan 25, 2027\n\n\nSoftware introduction and installation guide\n\n\nInstall Julia and the course packages, pick a working environment, and run a first model.\n\n\n\n\n\n\nFeb 8, 2027\n\n\nMonte Carlo reliability assessment\n\n\nSet up and run a Monte Carlo resource adequacy model on a test system.\n\n\n\n\n\n\nMar 8, 2027\n\n\nExpansion planning model and k-means clustering\n\n\nBuild a capacity expansion planning model, with k-means clustering to choose representative days.\n\n\n\n\n\n\nApr 26, 2027\n\n\nSCUC/SCED production cost model and reserve requirements\n\n\nImplement a multi-period production cost model with reserves, and derive electricity prices from it.\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "ROPES Lab",
       "Workshops"
@@ -59,11 +59,11 @@
     ]
   },
   {
-    "objectID": "workshops/00-setup.html#tools",
-    "href": "workshops/00-setup.html#tools",
+    "objectID": "workshops/00-setup.html#what-this-page-is-and-isnt",
+    "href": "workshops/00-setup.html#what-this-page-is-and-isnt",
     "title": "Software introduction and installation guide",
-    "section": "1 Tools",
-    "text": "1 Tools\n\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics",
+    "section": "1 What this page is (and isn’t)",
+    "text": "1 What this page is (and isn’t)\nThis is not another install guide. Plenty of excellent, well-maintained ones already exist, and each link below points to one. The goal here is narrower: to name the recommended stack for the workshops in one place, say briefly why each piece is on the list, and get you to a working setup you can verify.\n\n\n\n\n\n\nNote\n\n\n\nThe workshops are built around a specific set of tools, but you are not required to use them. If you can accomplish the tasks and explain what the code is doing, you have met the objective, whatever you used to get there. The trade-off is practical: the recommended stack is what the materials ship in and what we can help you debug. Stray from it and you are a bit more on your own.",
     "crumbs": [
       "ROPES Lab",
       "Workshops",
@@ -71,11 +71,11 @@
     ]
   },
   {
-    "objectID": "workshops/00-setup.html#learning-objectives",
-    "href": "workshops/00-setup.html#learning-objectives",
+    "objectID": "workshops/00-setup.html#what-youll-have-when-youre-done",
+    "href": "workshops/00-setup.html#what-youll-have-when-youre-done",
     "title": "Software introduction and installation guide",
-    "section": "2 Learning objectives",
-    "text": "2 Learning objectives\n\nTODO",
+    "section": "2 What you’ll have when you’re done",
+    "text": "2 What you’ll have when you’re done\n\nJulia installed and on your path.\nPluto installed — the recommended way to write your own work — which manages its packages for you, so there is nothing more to set up.\nThe course packages available: automatically inside Pluto, or added by hand if you use one of the other environments.\nA first model solved and a first figure drawn, confirming the whole stack works.",
     "crumbs": [
       "ROPES Lab",
       "Workshops",
@@ -83,11 +83,71 @@
     ]
   },
   {
-    "objectID": "workshops/00-setup.html#todo-first-section",
-    "href": "workshops/00-setup.html#todo-first-section",
+    "objectID": "workshops/00-setup.html#the-recommended-stack",
+    "href": "workshops/00-setup.html#the-recommended-stack",
     "title": "Software introduction and installation guide",
-    "section": "3 TODO: first section",
-    "text": "3 TODO: first section\nInline math: \\(x_t\\). Display math:\n\\[\n\\text{TODO}\n\\]\n\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n\n\n\n\n\n\n\nFigure 1: Simple plot of a sin function by using DataFrames and AlgebraOfGraphics.\n\n\n\n\n\nTODO: state the takeaway of Figure 1 in a sentence. Screen reader users rely on this.\n\n\n\nTable 1: TODO: what the table is for\n\n\n# code whose last line returns a table (e.g., a DataFrame)",
+    "section": "3 The recommended stack",
+    "text": "3 The recommended stack\nEverything below is free and open-source, performant enough for real problems, and in active use in power-systems and energy research. The one exception is a handful of commercial solvers, covered in Solvers — and the skills you build with them transfer to any modeling framework.\n\nLanguage — Julia. Compiled, so it runs close to C speed, yet it reads like a high-level scripting language. Its ecosystem for optimization and scientific computing is unusually strong, which is why the field has adopted it. If Julia is new to you, the JuMP project’s short Julia primer is aimed squarely at this audience, and the Julia learning page collects fuller introductions.\nData wrangling — CSV.jl and DataFrames.jl. Read tabular data in, then filter, join, group, and summarize it. DataFrames is Julia’s counterpart to Python’s pandas or R’s data frames, and its First Steps with DataFrames.jl tutorial is the place to begin.\nOptimization modeling — JuMP. A modeling language embedded in Julia: you write models that look like the mathematics, and you can change the underlying solver without rewriting them. This is the heart of the workshops. Work through Getting started with JuMP for the essentials, then Getting started with data and plotting to see a model built from a real dataset.\nVisualization — Makie (the CairoMakie backend) with AlgebraOfGraphics. CairoMakie produces publication-quality static figures, and AlgebraOfGraphics adds a grammar-of-graphics layer that plots directly from a DataFrame. The AlgebraOfGraphics fundamentals tutorial is the natural starting point; for the Makie layer beneath it, see Getting started with Makie.\nAuthoring — Quarto. The publishing system that builds this site and every workshop from plain-text .qmd source, turning one file into HTML, slides, PDF, and more. How the workshops are built explains why it is a good fit and where to read more.\n\nA few supporting packages round things out: Distributions, StatsBase, Random, and LinearAlgebra, which cover probability, statistics, and basic linear algebra. They install alongside the rest in the step below, and Distributions has a brief Getting Started page if you would like an orientation.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#install-the-stack",
+    "href": "workshops/00-setup.html#install-the-stack",
+    "title": "Software introduction and installation guide",
+    "section": "4 Install the stack",
+    "text": "4 Install the stack\nEveryone needs Julia itself. From there, the recommended way to work — Pluto — needs only one more package and looks after everything else; the other environments ask you to install the course packages yourself.\nFirst, install Julia with the official installer, juliaup. It is a single command and also manages Julia versions, so you can match the course version later without reinstalling.\nThen install Pluto. Start Julia by running julia in a terminal, press ] to enter the package manager, and add it:\npkg&gt; add Pluto\nPress Backspace to leave the package manager, then start Pluto:\njulia&gt; using Pluto; Pluto.run()\nPluto opens in your browser. From here it manages packages for you: each notebook installs and pins the packages its code uses, so you never add the modeling, data, or plotting packages by hand, and your notebooks stay reproducible because the exact versions travel inside them. The next section explains how to work in it.\n\n\n\n\n\n\nNoteIf you use Quarto, Jupyter, or scripts instead\n\n\n\nThese environments share one Julia environment rather than giving each notebook its own, so you install the course packages yourself. Start Julia, press ], and add them in a single line:\npkg&gt; add CSV DataFrames Distributions StatsBase JuMP HiGHS CairoMakie AlgebraOfGraphics\nRandom and LinearAlgebra come with Julia and need no install. Because you started Julia without pointing it at a particular project, these go into your global environment, where every session can see them. If you would prefer each project to carry its own pinned versions, the Pkg documentation covers project environments.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#choosing-where-you-work",
+    "href": "workshops/00-setup.html#choosing-where-you-work",
+    "title": "Software introduction and installation guide",
+    "section": "5 Choosing where you work",
+    "text": "5 Choosing where you work\nThe recommendation for your own work is Pluto.jl. Write your code in a Pluto notebook, and when you need to submit something, export it from the notebook as a static HTML file or a PDF. It is the quickest setup here — you added it in the step above, and it manages its own packages — and its cells re-run automatically whenever a value they depend on changes, which makes cause and effect easy to follow while you are still learning the language. For most students this is all you need.\nTwo other environments are worth knowing if one suits you better:\n\nA Jupyter notebook (.ipynb) fits you if you already work in Jupyter. Each workshop offers one as a download at the top of the page, and you run Julia in it through IJulia.\nA plain .jl script, in VS Code with the Julia extension or any editor you prefer, is the most direct way to work in pure code, running a line or a block at a time.\n\nWhichever you choose, you remain free to use something else entirely, as noted at the top of the page, as long as you can carry out the tasks and explain what the code is doing.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#how-the-workshops-are-built",
+    "href": "workshops/00-setup.html#how-the-workshops-are-built",
+    "title": "Software introduction and installation guide",
+    "section": "6 How the workshops are built",
+    "text": "6 How the workshops are built\nThis site and every workshop on it are built with Quarto. A workshop is a single plain-text .qmd file that holds prose, mathematics, and runnable code together; Quarto runs the code, places the results in the document, and renders the finished page. Keeping the words, the equations, and the code in one source pays off in two ways especially: the figures and tables are produced by the code on the page rather than pasted in, so they cannot quietly fall out of step with the analysis, and that single source can be published in several formats without being rewritten.\nThe same source can also be published in many formats without being rewritten: Quarto can turn one .qmd into HTML, a PDF for printing or submission, reveal.js slides, and more. This page is published as the HTML you are reading and as the downloadable notebook linked at the top; for the rest, Quarto’s own documentation explains it far better than we could, and the guide is the place to start.\nIf you would like your own work to read as a polished, reproducible document like this, Quarto is an excellent choice. It asks for a little more setup than Pluto — VS Code with the Julia and Quarto extensions and the Quarto program itself — and its visual editor gives you a word-processor-like view while you write.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#verify-your-setup",
+    "href": "workshops/00-setup.html#verify-your-setup",
+    "title": "Software introduction and installation guide",
+    "section": "7 Verify your setup",
+    "text": "7 Verify your setup\nRun the cells below in order. If all three succeed, the stack is working end to end.\nFirst, load the packages. If this cell finishes without error, every package is installed.\n\nusing CSV, DataFrames\nusing Distributions, Random, LinearAlgebra, StatsBase\n\nusing JuMP, HiGHS\nusing CairoMakie, AlgebraOfGraphics\n\nNext, build and solve a tiny optimization model — maximize \\(3x + 2y\\) subject to \\(x + y \\le 10\\) with \\(x, y \\ge 0\\). This exercises JuMP and the HiGHS solver together.\n\nmodel = Model(HiGHS.Optimizer)\nset_silent(model)\n\n@variable(model, x &gt;= 0)\n@variable(model, y &gt;= 0)\n@constraint(model, x + y &lt;= 10)\n@objective(model, Max, 3x + 2y)\n\noptimize!(model)\n\n(status = termination_status(model),\n objective = objective_value(model))\n\n(status = OPTIMAL, objective = 30.0)\n\n\nThe solver should report an optimal objective of 30. If you see that, JuMP and HiGHS are working. The optimal point itself goes in a DataFrame, which confirms the data-wrangling packages and table rendering:\n\nDataFrame(variable = [\"x\", \"y\"], value = [value(x), value(y)])\n\n\n\nTable 1: Optimal values of the decision variables in the test model.\n\n\n\n2×2 DataFrame\n\n\n\nRow\nvariable\nvalue\n\n\n\nString\nFloat64\n\n\n\n\n1\nx\n10.0\n\n\n2\ny\n0.0\n\n\n\n\n\n\n\n\n\nFinally, draw a figure to confirm the visualization stack.\n\ndf = DataFrame(\n  x = range(0, 2π, 50),\n  y = sin.(range(0, 2π, 50))\n)\n\ndraw(\n  AlgebraOfGraphics.data(df) *\n  mapping(:x, :y) *\n  (visual(Lines) + visual(Scatter))\n)\n\n\n\n\n\n\n\nFigure 1: One period of a sine wave, plotted from a DataFrame with AlgebraOfGraphics.\n\n\n\n\n\nIf the curve in Figure 1 renders, CairoMakie and AlgebraOfGraphics are working, and your setup is complete.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#solvers",
+    "href": "workshops/00-setup.html#solvers",
+    "title": "Software introduction and installation guide",
+    "section": "8 Solvers",
+    "text": "8 Solvers\nHiGHS is the course default: it is open-source, needs no license, and handles the linear, mixed-integer, and quadratic problems in these workshops well. JuMP can drive many other solvers, listed in its supported-solvers table.\nFor a few large or hard problems we may use a commercial solver such as Gurobi, which offers a free academic license and is often dramatically faster on big mixed-integer models. If we go there, we will say so in the workshop. Nothing about the models you write changes — in JuMP you swap one line, Model(HiGHS.Optimizer) for Model(Gurobi.Optimizer) — and the modeling skill is exactly the same one you would use in any other framework.",
     "crumbs": [
       "ROPES Lab",
       "Workshops",
@@ -98,8 +158,20 @@
     "objectID": "workshops/00-setup.html#summary",
     "href": "workshops/00-setup.html#summary",
     "title": "Software introduction and installation guide",
-    "section": "4 Summary",
-    "text": "4 Summary\n\nTODO",
+    "section": "9 Summary",
+    "text": "9 Summary\n\nThe recommended stack is Julia, with CSV and DataFrames for data, JuMP and HiGHS for optimization, CairoMakie and AlgebraOfGraphics for figures, and Quarto for authoring, all free and open-source.\nInstall Julia with juliaup; for the recommended Pluto setup, add Pluto and let it manage packages, or add the course packages yourself in another environment.\nWrite your own work in a Pluto notebook and export static HTML or a PDF to submit; Jupyter or a plain .jl script are alternatives.\nQuarto builds this site and every workshop from a single .qmd source, which can also be published as slides, a PDF, and more.\nYou have met the objective if you can carry out the tasks and explain the code; the specific tools are a recommendation rather than a requirement.",
+    "crumbs": [
+      "ROPES Lab",
+      "Workshops",
+      "Setup and installation"
+    ]
+  },
+  {
+    "objectID": "workshops/00-setup.html#appendix-alternative-stacks",
+    "href": "workshops/00-setup.html#appendix-alternative-stacks",
+    "title": "Software introduction and installation guide",
+    "section": "10 Appendix: alternative stacks",
+    "text": "10 Appendix: alternative stacks\nYou do not need this to get started, and you may never need it. If you already work in another ecosystem, or you are curious how these tools compare, the table below is a rough map. For a current, well-maintained comparison of optimization tooling specifically, the JuMP documentation and its solver list are better and more persistent references than anything we would duplicate here.\n\nAlternative tools by role, with the course default alongside each. Commercial prices are approximate US list prices per seat for non-academic use as of late 2026; they change often, so confirm with the vendor before relying on them, and note that every commercial solver listed is free for academic use.\n\n\nRole\nCourse default\nAlternatives you may know\nNotes\n\n\n\n\nLanguage\nJulia\nPython, R, MATLAB\nJulia, Python, and R are free and open-source. MATLAB is commercial, roughly $940 per seat per year, with toolboxes priced separately.\n\n\nData wrangling\nDataFrames.jl\npandas / Polars (Python), dplyr (R)\nAll open-source and broadly similar in capability.\n\n\nOptimization modeling\nJuMP\nPyomo, CVXPY, AMPL / amplpy, gurobipy, GAMS\nPyomo and CVXPY are open-source. AMPL and GAMS are commercial and priced by quote, with discounted or free academic tiers. gurobipy ships with Gurobi and needs a Gurobi license to solve large models.\n\n\nSolver (open)\nHiGHS\nGLPK, Cbc/Clp, SCIP, Ipopt\nFree. They differ by problem class (LP, MIP, nonlinear).\n\n\nSolver (commercial)\n—\nGurobi, CPLEX, Mosek\nFastest on large problems, and free for academic use. Commercial prices are usually quoted per seat: Gurobi on the order of several thousand dollars a year, Mosek about $2,250 up front plus roughly $560 a year, CPLEX by quote (with a free, size-limited Community Edition).\n\n\nVisualization\nMakie + AlgebraOfGraphics\nPlots.jl, Gadfly (Julia); matplotlib / Plotly (Python); ggplot2 (R); Power BI, Tableau\nThe code libraries are all open-source. Power BI and Tableau are commercial, interactive business-intelligence tools: Power BI Pro is about $14 per user per month and Tableau Creator about $75 per user per month, though Power BI Desktop and Tableau Public are free.\n\n\nAuthoring\nQuarto\nJupyter, Pluto, R Markdown, LaTeX\nAll open-source.",
     "crumbs": [
       "ROPES Lab",
       "Workshops",
