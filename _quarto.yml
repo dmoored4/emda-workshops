@@ -4,6 +4,7 @@ project:
   resources:
     - "workshops/*.qmd"
     - "!workshops/_*.qmd"
+    - "!_*"
 
 # Layout, navbar, footer and theme follow the course site's _quarto.yml (github.com/ropes-lab/emda),
 # so the two sites look like one. Keep them in step when the course site changes.
