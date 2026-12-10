@@ -23,3 +23,6 @@ overview.docx
 # --- Julia ---
 # Exact package versions; students don't work from this repo.
 Manifest.toml
+*.jl
+
+/.luarc.json
