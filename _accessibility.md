@@ -16,6 +16,7 @@ Working reference for this site. The leading `_` keeps Quarto from publishing it
 | Tables | Real tables with a header row and a caption. Name every header cell, top-left included. No merged cells, no screenshots of tables. |
 | Color & contrast | Text contrast of at least 4.5:1. Color is never the only cue: also use line style, markers or labels. |
 | Math | LaTeX in `$…$` and `$$…$$`, rendered by MathJax (the Quarto default). Never show equations as images. |
+| Unicode in code | Symbols like `Δ` (typed `\Delta`+Tab) are fine as identifiers, but gloss each one in words the first time it appears and avoid the characters screen readers mishandle (`xᵢ`, `∑`). Keep notation itself in `$…$` math, not Unicode in prose. See [Unicode symbols in Julia code](#unicode-symbols-in-julia-code). |
 | Diagrams | Mermaid ignores `fig-alt`. Put `accTitle:` and `accDescr:` inside the diagram source (problem #8). |
 | Video | Captions, and say aloud what is on screen (slide titles, what you write or point at). |
 
@@ -46,6 +47,24 @@ Automated tools did **not** flag these in our audit, so check them by hand:
 - **Tables (`VO`+Cmd+T):** the caption is announced, and header names are read with the cells.
 - **Math:** move to an equation and listen. Interact with `VO`+Shift+Down to explore its parts.
 - **Code:** step through a code block line by line.
+
+## Unicode symbols in Julia code
+
+Julia lets you type mathematical symbols as identifiers — `Δ` from `\Delta`+Tab, `σ` from `\sigma`, `∑` from `\sum` — which is appealing because the code can mirror the notation used in the surrounding text. The convenience comes with an accessibility cost inside code blocks, and it is a different cost from the one for display math.
+
+Why it needs care:
+
+- Display math in `$…$` is rendered by MathJax, which carries semantic markup that a screen reader can read and explore (see the Math row above and the open items below). A Unicode character sitting in a code block gets none of that. Screen readers announce these characters unevenly: Greek letters are often read by name, but operators such as `∑`, `∏`, and `⊗`, primes, and especially the subscript and superscript characters (`xᵢ`, `x²`) are frequently misread, read as a raw code point, or skipped altogether.
+- Visually identical characters — a Latin `A`, a Greek `Α`, a Cyrillic `А` — are indistinguishable on screen but different to both the parser and the screen reader, so a reader cannot always tell which identifier is meant.
+- Braille displays and some fonts may not represent a given glyph, leaving a missing-character box in its place.
+
+Best practice for pages on this site:
+
+- Keep mathematical notation in LaTeX math (`$\Delta x$`), not as Unicode characters dropped into prose. Prose and equations are where the accessible rendering lives.
+- Unicode identifiers in code are allowed, and they can genuinely aid readability, but gloss each one in words the first time it appears — in the surrounding sentence or a comment, for example `# Δ (delta) is the change in load`. The meaning must never rest on the symbol alone.
+- Show the input shortcut at least once (`\Delta`+Tab), so every reader can reproduce the character.
+- Prefer the forms screen readers handle well: write `x_i` or `x[i]` rather than the subscript `xᵢ`, and use a named function such as `sum(...)` rather than `∑` as an identifier.
+- Do not mix look-alike alphabets; keep each identifier within a single script.
 
 ## Problem → solution log
 
@@ -136,5 +155,6 @@ Problems #16–18 came from adopting the course site's Quarto stylesheet (`emda.
 ## If you ever make a PDF
 
 - **Typst:** `format: typst` with `pdf-standard: ua-1`.
+  - *Caveat (2026-12-09):* PDF/UA-1 refuses to compile a page whose equations have no alt text. Tested on `workshops/00-setup.qmd`, which has inline math like `$3x + 2y$`: Typst stopped with `PDF/UA-1 error: missing alt text` on every equation, and no PDF was produced. A UA-conformant PDF therefore needs alt text on each equation (and image), not just `fig-alt` on plots. Where the HTML page is the accessible version and the PDF is only an alternate format, `format: typst` without `pdf-standard` renders a plain PDF that works.
 - **LaTeX:** `format: pdf` with `pdf-standard: ua-2` and `documentclass: article`. KOMA classes, the default, don't tag correctly.
 - **Validate:** install veraPDF with `quarto install verapdf` (Java is installed). Then check the PDF with VoiceOver; math is the weak point in PDFs.
