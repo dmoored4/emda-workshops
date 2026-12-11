@@ -9,7 +9,7 @@
 
 <div align="center">
 
-# Energy Markets & Data Analytics
+# Energy Markets and Data Analytics
 
 **TODO: one-sentence description of the site.**
 

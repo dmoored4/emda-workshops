@@ -18,7 +18,7 @@ website:
   # which is kept locally and not committed (see .gitignore).
   image: assets/social_preview.png
   image-alt: >-
-    Energy Markets & Data Analytics, 16:540:559, Spring 2027,
+    Energy Markets and Data Analytics, 16:540:559, Spring 2027,
     Dr. Mieth. Rutgers, Climate and Energy Institute and ROPES Lab logos.
   open-graph:
     image-width: 1280
@@ -69,7 +69,7 @@ website:
   page-footer:
     left: |
       [![](/assets/ropes_logo.svg){.lab-logo fig-alt="ROPES Lab logo"}](https://sites.rutgers.edu/ropes-lab/)
-      Energy Markets & Data Analytics · Rutgers University
+      Energy Markets and Data Analytics · Rutgers University
       [<i class="bi bi-github" aria-hidden="true"></i> Workshop source on GitHub](https://github.com/dmoored4/emda-workshops){.source-link}
 
 # Quarto's default "Submit" also becomes the search box's name, so screen readers
