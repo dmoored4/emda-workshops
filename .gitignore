@@ -20,6 +20,16 @@ overview.docx
 # Note: _freeze/ (frozen code results) is committed on purpose, so the
 # GitHub Action can publish without installing Julia.
 
+# --- Social preview ---
+# Only the finished site preview (assets/social_preview.png) is committed. The page that draws it,
+# the logo and icon crops it uses, and GitHub's version (uploaded by hand in the repo settings)
+# are kept locally.
+assets/_social_preview.html
+assets/social_preview_github.png
+assets/ropes_icon_*.svg
+assets/ropes_wordmark.svg
+assets/rcei_text.png
+
 # --- Julia ---
 # Exact package versions; students don't work from this repo.
 Manifest.toml
