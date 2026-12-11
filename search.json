@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Energy Markets & Data Analytics",
+    "title": "Energy Markets and Data Analytics",
     "section": "",
     "text": "Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nDescription\n\n\n\n\n\n\n\n\nJan 25, 2027\n\n\nSoftware introduction and installation guide\n\n\nInstall Julia and the course packages, pick a working environment, and run a first model.\n\n\n\n\n\n\nFeb 8, 2027\n\n\nMonte Carlo reliability assessment\n\n\nSet up and run a Monte Carlo resource adequacy model on a test system.\n\n\n\n\n\n\nMar 8, 2027\n\n\nExpansion planning model and k-means clustering\n\n\nBuild a capacity expansion planning model, with k-means clustering to choose representative days.\n\n\n\n\n\n\nApr 26, 2027\n\n\nSCUC/SCED production cost model and reserve requirements\n\n\nImplement a multi-period production cost model with reserves, and derive electricity prices from it.\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
