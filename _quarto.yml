@@ -14,6 +14,17 @@ website:
   site-url: "https://dmoored4.github.io/emda-workshops"
   # Tab icon: the left icon of assets/ropes_icons.svg, at 16, 32 and 48 px.
   favicon: assets/favicon.ico
+  # Link preview for every page (Open Graph and Twitter/X card). Drawn by assets/_social_preview.html,
+  # which is kept locally and not committed (see .gitignore).
+  image: assets/social_preview.png
+  image-alt: >-
+    Energy Markets & Data Analytics, 16:540:559, Spring 2027,
+    Dr. Mieth. Rutgers, Climate and Energy Institute and ROPES Lab logos.
+  open-graph:
+    image-width: 1280
+    image-height: 640
+  twitter-card:
+    card-style: summary_large_image
   search:
     location: navbar
     type: textbox
@@ -58,7 +69,7 @@ website:
   page-footer:
     left: |
       [![](/assets/ropes_logo.svg){.lab-logo fig-alt="ROPES Lab logo"}](https://sites.rutgers.edu/ropes-lab/)
-      Energy Markets and Data Analytics · Rutgers University
+      Energy Markets & Data Analytics · Rutgers University
       [<i class="bi bi-github" aria-hidden="true"></i> Workshop source on GitHub](https://github.com/dmoored4/emda-workshops){.source-link}
 
 # Quarto's default "Submit" also becomes the search box's name, so screen readers

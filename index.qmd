@@ -1,5 +1,5 @@
 ---
-title: "Energy Markets and Data Analytics"
+title: "Energy Markets & Data Analytics"
 subtitle: "Implementation workshops"
 number-sections: false
 listing:

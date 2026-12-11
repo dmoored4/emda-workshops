@@ -9,9 +9,7 @@
 
 <div align="center">
 
-# Energy Market and Data Analytics
-
-<!-- TODO: confirm the official course title (also in _quarto.yml) -->
+# Energy Markets & Data Analytics
 
 **TODO: one-sentence description of the site.**
 
